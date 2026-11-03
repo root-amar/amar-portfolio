@@ -1,0 +1,68 @@
+import { Project } from "@/types";
+
+export const featuredProjects: Project[] = [
+  {
+    id: "ine-ejpt",
+    title: "INE — eJPT v2 Labs",
+    subtitle: "eLearnSecurity Junior Penetration Tester (PTS) Track",
+    platform: "INE",
+    stats: [
+      { label: "Completed Labs", value: "8 / 8 (100%)" },
+      { label: "Flags Captured", value: "33 / 33" },
+      { label: "Standard", value: "MITRE ATT&CK" },
+    ],
+    description:
+      "Comprehensive hands-on penetration testing across assessment methodologies, network reconnaissance, host-based exploitation, and web application security.",
+    tags: ["eJPT v2", "Nmap & Recon", "Host Exploitation", "Web Pentesting", "Metasploit"],
+    coverImage: "/images/ejpt/Screenshot 2026-10-28 120513.png",
+    links: {
+      primaryText: "View eJPT Labs",
+      primaryHref: "/labs?platform=INE",
+      secondaryText: "Read Write-up",
+      secondaryHref: "/writeups/ejpt-exploitation-ctf-1",
+    },
+  },
+  {
+    id: "pentest-garage",
+    title: "Pentest Garage",
+    subtitle: "Multi-Domain CTF Challenges & Systems Research",
+    platform: "Pentest Garage",
+    stats: [
+      { label: "Completed", value: "12 Challenges" },
+      { label: "Points Earned", value: "2,050+ PTS" },
+      { label: "Domains", value: "Web, AI & Linux" },
+    ],
+    description:
+      "Vulnerability root-cause analysis and proof-of-concept exploits covering SSTI, IDOR, command injection, nested archive analysis, and LLM safeguard bypasses.",
+    tags: ["OWASP Top 10", "Linux Internals", "SSTI to RCE", "Offensive AI", "Cron PrivEsc"],
+    coverImage: "/images/pentest-garage/Screenshot_2026-10-23_02-45-48.png",
+    links: {
+      primaryText: "Explore Challenges",
+      primaryHref: "/labs?platform=Pentest+Garage",
+      secondaryText: "Read PrivEsc Write-up",
+      secondaryHref: "/writeups/level-26-scheduled-task-privesc",
+    },
+  },
+  {
+    id: "tryhackme-cyborg",
+    title: "TryHackMe — Cyborg",
+    subtitle: "Forensic Extraction & Sudo Injection PrivEsc",
+    platform: "TryHackMe",
+    stats: [
+      { label: "Machine Difficulty", value: "Medium" },
+      { label: "Flags Captured", value: "2 / 2 (100%)" },
+      { label: "Target OS", value: "Linux" },
+    ],
+    description:
+      "Full compromise narrative starting with Apache directory indexing, Squid password cracking, encrypted Borg backup recovery, and sudo command substitution privilege escalation.",
+    tags: ["TryHackMe", "Borg Backup", "Sudo GTFOBins", "John the Ripper", "Linux"],
+    coverImage: "/images/cyborg/Screenshot_2026-09-30_02-44-16.png",
+    links: {
+      primaryText: "Read Full Walkthrough",
+      primaryHref: "/writeups/cyborg",
+      secondaryText: "Machine Tracker",
+      secondaryHref: "/labs?platform=TryHackMe",
+    },
+  },
+];
+
