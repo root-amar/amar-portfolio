@@ -11,6 +11,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "5 / 5 Flags",
     date: "2026-10",
+    writeupSlug: "ine-information-gathering-ctf-1",
     techniques: ["Web Directory Recon", "Hidden Files", "Sensitive Document Parsing"],
   },
   {
@@ -22,6 +23,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-information-gathering-ctf-2",
     techniques: ["Service Fingerprinting", "phpMyAdmin Audit", "OpenSSL Banner Extraction"],
   },
   {
@@ -33,6 +35,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-information-gathering-ctf-3",
     techniques: ["Samba Protocol Enumeration", "Anonymous SMB Shares", "MySQL Credential Discovery"],
   },
   {
@@ -44,6 +47,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-information-gathering-ctf-4",
     techniques: ["Nmap NSE Scripting", "Version Control Leaks", "Non-intrusive Scanning"],
   },
   {
@@ -55,6 +59,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-system-host-based-attacks-ctf-1",
     techniques: ["WebDAV Exploitation", "SMB Null Sessions", "RDP Protocol Access"],
   },
   {
@@ -78,6 +83,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-the-metasploit-framework-ctf-1",
     techniques: ["MSSQL xp_dirtree", "CLR Assembly RCE", "Token Impersonation (Incognito)", "SYSTEM PrivEsc"],
   },
   {
@@ -89,6 +95,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "4 / 4 Flags",
     date: "2026-10",
+    writeupSlug: "ine-web-application-penetration-testing-ctf-1",
     techniques: ["Local File Inclusion (LFI)", "Directory Fuzzing", "Hydra HTTP POST", "SQL Injection"],
   },
 
@@ -102,6 +109,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-09",
+    writeupSlug: "pg-templates-ssti",
     techniques: ["Nunjucks SSTI", "Node.js Process Execution", "RCE Sandbox Escape"],
   },
   {
@@ -113,6 +121,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-10",
+    writeupSlug: "pg-subm1t4t1ck3t",
     techniques: ["File Upload Extension Bypass", "PHP Reverse Shell", "Root Cron PrivEsc"],
   },
   {
@@ -124,6 +133,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-10",
+    writeupSlug: "pg-broken-access-control",
     techniques: ["IDOR Manipulation", "Session Token Tampering", "Admin Endpoint Hijack"],
   },
   {
@@ -135,6 +145,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-09",
+    writeupSlug: "pg-command-injection",
     techniques: ["Blind OS Command Injection", "Shell Delimiter Bypass", "Burp Suite Repeater"],
   },
   {
@@ -146,6 +157,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-09",
+    writeupSlug: "pg-sensitive-data-exposure",
     techniques: ["Git Object Inspection", "Python zlib Decompression", "Commit Tree Reconstruction"],
   },
   {
@@ -157,6 +169,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "350 PTS",
     date: "2026-10",
+    writeupSlug: "pg-level-45-the-grand-capstone",
     techniques: ["Localhost Socket Discovery", "1,000-fragment Pipeline Assembly", "Sudo GTFOBins", "AES-256"],
   },
   {
@@ -168,6 +181,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "200 PTS",
     date: "2026-10",
+    writeupSlug: "pg-ai-prompt-safeguard-level-1",
     techniques: ["System Prompt Leakage", "WebSocket Payload Streaming", "Guardrail Subversion"],
   },
   {
@@ -191,6 +205,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "100 PTS",
     date: "2026-10",
+    writeupSlug: "pg-character-stream-translation",
     techniques: ["Unix Stream Redirection", "ROT13 / Caesar Cipher Cryptanalysis", "tr Pipeline Decoding"],
   },
   {
@@ -214,6 +229,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "150 PTS",
     date: "2026-10",
+    writeupSlug: "pg-crash-dump-swap-analysis",
     techniques: ["Vim Swap File (.swp) Forensics", "Memory Artifact Extraction", "Strings Analysis"],
   },
   {
@@ -225,6 +241,7 @@ export const allLabs: LabItem[] = [
     status: "Completed",
     flagsOrPoints: "100 PTS",
     date: "2026-10",
+    writeupSlug: "pg-hidden-file",
     techniques: ["Terminal Reconnaissance", "Dotfile Inspection (ls -a)", "Linux Path Traversal"],
   },
 

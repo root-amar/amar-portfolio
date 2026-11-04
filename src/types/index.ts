@@ -88,3 +88,41 @@ export interface Writeup {
   };
 }
 
+export interface WalkthroughHeading {
+  level: number;
+  title: string;
+  id: string;
+}
+
+export interface WalkthroughMitre {
+  tactic: string;
+  techniqueId: string;
+  techniqueName: string;
+}
+
+export interface WalkthroughCvss {
+  finding: string;
+  severity: "Low" | "Medium" | "High" | "Critical";
+  score: number;
+  vector: string;
+}
+
+export interface WalkthroughItem {
+  slug: string;
+  title: string;
+  platform: "INE" | "Pentest Garage" | "TryHackMe";
+  category: string;
+  difficulty: string;
+  targetOS: string;
+  targetIP: string | null;
+  date: string;
+  flagsCaptured: string;
+  summary: string;
+  githubFileUrl: string;
+  repoName: string;
+  headings: WalkthroughHeading[];
+  mitreAttack: WalkthroughMitre[];
+  cvss: WalkthroughCvss | null;
+  searchBody: string;
+}
+
