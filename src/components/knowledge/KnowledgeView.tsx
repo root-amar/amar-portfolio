@@ -50,7 +50,7 @@ export function KnowledgeView({ items }: KnowledgeViewProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search concepts, tools, or techniques..."
-            className="w-full rounded border border-[#303030] bg-[#171717] py-2 pl-9 pr-4 text-xs font-mono text-[#F5F5F5] placeholder-[#A3A3A3] focus:border-[#34D399] focus:outline-none"
+            className="w-full rounded border border-[#262626] bg-[#121212] py-2 pl-9 pr-4 text-xs font-mono text-[#F5F5F5] placeholder-[#737373] focus:border-[#34D399] focus:outline-none"
           />
         </div>
 
@@ -62,8 +62,8 @@ export function KnowledgeView({ items }: KnowledgeViewProps) {
               onClick={() => setSelectedDomain(dom)}
               className={`rounded px-3 py-1 border transition-colors ${
                 selectedDomain === dom
-                  ? "border-[#34D399]/60 bg-[#202020] text-[#34D399]"
-                  : "border-[#303030] bg-[#171717] text-[#A3A3A3] hover:text-[#F5F5F5]"
+                  ? "border-[#34D399]/60 bg-[#1e1e1e] text-[#34D399]"
+                  : "border-[#262626] bg-[#121212] text-[#A3A3A3] hover:text-[#F5F5F5]"
               }`}
             >
               {dom}
@@ -77,7 +77,7 @@ export function KnowledgeView({ items }: KnowledgeViewProps) {
         {filteredItems.map((item) => (
           <article
             key={item.id}
-            className="rounded-lg border border-[#303030] bg-[#171717] p-6 space-y-4 flex flex-col justify-between hover:border-[#34D399]/40 transition-colors"
+            className="rounded-lg border border-[#262626] bg-[#121212] p-6 space-y-4 flex flex-col justify-between hover:border-[#34D399]/40 transition-colors"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2 font-mono text-xs">
@@ -109,7 +109,7 @@ export function KnowledgeView({ items }: KnowledgeViewProps) {
               </p>
 
               {/* Core Checklist / Practical Principles */}
-              <div className="pt-2 border-t border-[#303030] space-y-2">
+              <div className="pt-2 border-t border-[#262626] space-y-2">
                 <span className="text-[10px] uppercase font-mono text-[#A3A3A3] tracking-wider block">
                   Core Practical Principles
                 </span>
@@ -125,7 +125,7 @@ export function KnowledgeView({ items }: KnowledgeViewProps) {
             </div>
 
             {/* Bottom Tools & Tags */}
-            <div className="pt-4 border-t border-[#303030] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+            <div className="pt-4 border-t border-[#262626] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
               <div className="flex items-center gap-1.5 text-[#A3A3A3]">
                 <Terminal className="h-3 w-3 text-[#34D399]" />
                 <span>Tools: {item.keyTools.join(", ")}</span>

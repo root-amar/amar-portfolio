@@ -11,7 +11,7 @@ export default function KnowledgePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 space-y-10">
       {/* Header */}
-      <div className="space-y-3 border-b border-[#303030] pb-6">
+      <div className="space-y-3 border-b border-[#262626] pb-6">
         <div className="flex items-center gap-2 text-xs font-mono text-[#34D399] uppercase tracking-wider">
           <BookOpen className="h-3.5 w-3.5" />
           <span>Security Principles & Reference</span>

@@ -11,12 +11,12 @@ export function CopyCodeManager() {
       if (code) {
         navigator.clipboard.writeText(code).then(() => {
           const original = target.innerText;
-          target.innerText = "COPIED";
+          target.innerText = "Copied!";
           target.classList.add("text-[#34D399]");
           setTimeout(() => {
             target.innerText = original;
             target.classList.remove("text-[#34D399]");
-          }, 2000);
+          }, 1800);
         });
       }
     }

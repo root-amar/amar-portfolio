@@ -44,13 +44,13 @@ export function renderMarkdown(content: string): string {
 
         const displayLang = cleanLang || "terminal";
 
-        return `<div class="code-block my-5 rounded-lg border border-[#303030] bg-[#0c0c0c] overflow-hidden">
-  <div class="flex items-center justify-between px-4 py-1.5 border-b border-[#303030] bg-[#141414] text-[11px] font-mono text-[#A3A3A3]">
+        return `<div class="code-block my-6 rounded-lg border border-[#262626] bg-[#0c0c0c] overflow-hidden">
+  <div class="flex items-center justify-between px-4 py-2 border-b border-[#262626] bg-[#121212] text-[11px] font-mono text-[#888888]">
     <span class="text-[#34D399] font-medium uppercase tracking-wider">${displayLang}</span>
-    <button type="button" class="copy-code-btn inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] uppercase font-mono tracking-wider text-[#A3A3A3] hover:text-[#F5F5F5] hover:bg-[#252525] border border-[#303030] transition-colors" data-code="${encodeURIComponent(
+    <button type="button" class="copy-code-btn inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-[#888888] hover:text-[#F5F5F5] hover:bg-[#1f1f1f] border border-[#262626] transition-colors" data-code="${encodeURIComponent(
       text
     )}">
-      COPY
+      Copy
     </button>
   </div>
   <pre class="p-4 overflow-x-auto text-xs font-mono text-[#F5F5F5] leading-relaxed"><code>${highlighted}</code></pre>
@@ -75,9 +75,9 @@ export function renderMarkdown(content: string): string {
         }
 
         const tbody = bodyRows ? `<tbody>${bodyRows}</tbody>` : "";
-        return `<div class="my-6 overflow-x-auto rounded-lg border border-[#303030]">
+        return `<div class="my-6 overflow-x-auto rounded-lg border border-[#262626]">
   <table class="w-full text-left font-mono text-xs text-[#A3A3A3] border-collapse">
-    <thead class="bg-[#171717] text-[#F5F5F5] border-b border-[#303030]">
+    <thead class="bg-[#141414] text-[#F5F5F5] border-b border-[#262626]">
       ${headerRow}
     </thead>
     ${tbody}
@@ -86,13 +86,13 @@ export function renderMarkdown(content: string): string {
       },
 
       image({ href, text }) {
-        return `<figure class="my-6 space-y-2">
-  <div class="rounded-lg overflow-hidden border border-[#303030] bg-[#0c0c0c] p-1 flex justify-center">
+        return `<figure class="my-8 space-y-2">
+  <div class="rounded-lg overflow-hidden border border-[#262626] bg-[#0c0c0c] p-1 flex justify-center">
     <img src="${href}" alt="${text || "Screenshot"}" class="max-w-full h-auto object-contain rounded" loading="lazy" />
   </div>
   ${
     text
-      ? `<figcaption class="text-center font-mono text-[11px] text-[#A3A3A3] italic">${text}</figcaption>`
+      ? `<figcaption class="text-center font-mono text-[11px] text-[#737373] italic pt-1">${text}</figcaption>`
       : ""
   }
 </figure>\n`;

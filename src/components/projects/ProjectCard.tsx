@@ -9,10 +9,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="group flex flex-col justify-between rounded-lg border border-[#303030] bg-[#171717] overflow-hidden transition-all duration-200 hover:border-[#34D399]/40">
+    <article className="group flex flex-col justify-between rounded-lg border border-[#262626] bg-[#121212] overflow-hidden transition-all duration-200 hover:border-[#34D399]/40">
       {/* Official Project Logo Area */}
       <div
-        className={`relative aspect-[16/9] w-full overflow-hidden border-b border-[#303030] ${project.imageBg || "bg-[#090909]"} flex items-center justify-center p-6`}
+        className={`relative aspect-[16/9] w-full overflow-hidden border-b border-[#262626] ${project.imageBg || "bg-[#090909]"} flex items-center justify-center p-6`}
         style={{ position: "relative" }}
       >
         <div className="relative w-full h-full max-w-[85%] max-h-[85%]">
@@ -27,7 +27,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* Platform Badge */}
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded bg-[#090909]/90 border border-[#303030] px-2 py-0.5 text-[11px] font-mono text-[#F5F5F5] backdrop-blur-sm">
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded bg-[#090909]/90 border border-[#262626] px-2 py-0.5 text-[11px] font-mono text-[#F5F5F5] backdrop-blur-sm">
           <Shield className="h-3 w-3 text-[#34D399]" />
           <span>{project.platform}</span>
         </div>
@@ -49,7 +49,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </p>
 
         {/* Quantified Lab Metrics */}
-        <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#303030] font-mono">
+        <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#262626] font-mono">
           {project.stats.map((stat, idx) => (
             <div key={idx} className="space-y-0.5">
               <span className="text-[10px] text-[#A3A3A3] block uppercase tracking-wider">
@@ -67,7 +67,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded bg-[#202020] border border-[#303030] px-2 py-0.5 text-[11px] font-mono text-[#A3A3A3]"
+              className="rounded bg-[#181818] border border-[#262626] px-2 py-0.5 text-[11px] font-mono text-[#A3A3A3]"
             >
               {tag}
             </span>

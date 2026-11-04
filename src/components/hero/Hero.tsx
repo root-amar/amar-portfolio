@@ -4,13 +4,13 @@ import { HeroIllustration } from "./HeroIllustration";
 
 export function Hero() {
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 border-b border-[#303030]">
+    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 border-b border-[#262626]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Introduction & Actions */}
           <div className="lg:col-span-7 space-y-6">
             {/* Small natural availability label */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#303030] bg-[#171717] px-3 py-1 text-xs font-mono text-[#A3A3A3]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#262626] bg-[#121212] px-3 py-1 text-xs font-mono text-[#A3A3A3]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
               <span>Available for security collaborations & research</span>
             </div>
@@ -26,19 +26,19 @@ export function Hero() {
             </div>
 
             {/* Exact Quote */}
-            <blockquote className="text-base sm:text-lg text-[#A3A3A3] leading-relaxed max-w-xl font-sans border-l-2 border-[#303030] pl-4 italic">
+            <blockquote className="text-base sm:text-lg text-[#A3A3A3] leading-relaxed max-w-xl font-sans border-l-2 border-[#262626] pl-4 italic">
               &ldquo;I explore vulnerabilities, solve security challenges, and document what I learn through practical penetration testing.&rdquo;
             </blockquote>
 
             {/* Key verification pills */}
             <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs text-[#A3A3A3]">
-              <span className="px-2.5 py-1 rounded border border-[#303030] bg-[#171717]">
+              <span className="px-2.5 py-1 rounded border border-[#262626] bg-[#121212]">
                 eJPT v2 (8/8 Labs)
               </span>
-              <span className="px-2.5 py-1 rounded border border-[#303030] bg-[#171717]">
+              <span className="px-2.5 py-1 rounded border border-[#262626] bg-[#121212]">
                 Pentest Garage (2,050+ PTS)
               </span>
-              <span className="px-2.5 py-1 rounded border border-[#303030] bg-[#171717]">
+              <span className="px-2.5 py-1 rounded border border-[#262626] bg-[#121212]">
                 TryHackMe (100% Flags)
               </span>
             </div>
@@ -54,7 +54,7 @@ export function Hero() {
               </Link>
               <Link
                 href="/writeups"
-                className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#171717] text-[#F5F5F5] px-5 py-2.5 hover:border-[#34D399]/40 hover:text-[#34D399] transition-colors"
+                className="inline-flex items-center gap-2 rounded border border-[#262626] bg-[#121212] text-[#F5F5F5] px-5 py-2.5 hover:border-[#34D399]/40 hover:text-[#34D399] transition-colors"
               >
                 <span>Read My Write-ups</span>
                 <FileText className="h-4 w-4" />

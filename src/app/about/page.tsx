@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-12">
       {/* Header */}
-      <div className="space-y-3 border-b border-[#303030] pb-6">
+      <div className="space-y-3 border-b border-[#262626] pb-6">
         <div className="flex items-center gap-2 text-xs font-mono text-[#34D399] uppercase tracking-wider">
           <Shield className="h-3.5 w-3.5" />
           <span>Profile & Philosophy</span>
@@ -54,7 +54,7 @@ export default function AboutPage() {
       </section>
 
       {/* Methodology & Standards */}
-      <section className="space-y-6 rounded-lg border border-[#303030] bg-[#171717] p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-[#262626] bg-[#121212] p-6 sm:p-8">
         <h2 className="text-lg font-bold text-[#F5F5F5]">
           Research Methodology & Standards
         </h2>
@@ -105,28 +105,28 @@ export default function AboutPage() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-          <div className="rounded border border-[#303030] bg-[#171717] p-4 space-y-2">
+          <div className="rounded border border-[#262626] bg-[#121212] p-4 space-y-2">
             <span className="text-[#34D399] font-semibold">Web Application Pentesting</span>
             <p className="text-[#A3A3A3] font-sans text-xs">
               Template injection (Nunjucks/Jinja2), Insecure Direct Object References (IDOR), SQL injection, and file upload filter bypasses.
             </p>
           </div>
 
-          <div className="rounded border border-[#303030] bg-[#171717] p-4 space-y-2">
+          <div className="rounded border border-[#262626] bg-[#121212] p-4 space-y-2">
             <span className="text-[#34D399] font-semibold">Linux Systems & PrivEsc</span>
             <p className="text-[#A3A3A3] font-sans text-xs">
               Sudoers misconfigurations, cron job hijacking, SUID wrappers, Vim swap forensics, and stream manipulation.
             </p>
           </div>
 
-          <div className="rounded border border-[#303030] bg-[#171717] p-4 space-y-2">
+          <div className="rounded border border-[#262626] bg-[#121212] p-4 space-y-2">
             <span className="text-[#34D399] font-semibold">Network Service Enumeration</span>
             <p className="text-[#A3A3A3] font-sans text-xs">
               Nmap NSE scripting, SMB protocol auditing, Squid proxy configuration analysis, and SSH credential testing.
             </p>
           </div>
 
-          <div className="rounded border border-[#303030] bg-[#171717] p-4 space-y-2">
+          <div className="rounded border border-[#262626] bg-[#121212] p-4 space-y-2">
             <span className="text-[#34D399] font-semibold">Offensive AI & LLM Security</span>
             <p className="text-[#A3A3A3] font-sans text-xs">
               System prompt leakage, guardrail override techniques, and WebSocket packet interception for prompt manipulation.
@@ -136,7 +136,7 @@ export default function AboutPage() {
       </section>
 
       {/* Ethics & Authorization Statement */}
-      <section className="space-y-4 rounded-lg border border-[#303030] bg-[#171717] p-6 text-xs font-mono text-[#A3A3A3]">
+      <section className="space-y-4 rounded-lg border border-[#262626] bg-[#121212] p-6 text-xs font-mono text-[#A3A3A3]">
         <div className="flex items-center gap-2 text-[#F5F5F5] font-semibold">
           <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
           <span>Code of Ethics & Lab Authorization</span>
@@ -155,7 +155,7 @@ export default function AboutPage() {
           href="https://github.com/root-amar"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#171717] px-4 py-2 text-[#F5F5F5] hover:text-[#34D399] hover:border-[#34D399]/40 transition-colors"
+          className="inline-flex items-center gap-2 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#F5F5F5] hover:text-[#34D399] hover:border-[#34D399]/40 transition-colors"
         >
           <GithubIcon className="h-4 w-4" />
           <span>GitHub: @root-amar</span>

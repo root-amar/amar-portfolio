@@ -179,22 +179,22 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
   return (
     <div className="space-y-8">
       {/* Search & Filter Controls Panel */}
-      <div className="rounded-lg border border-[#303030] bg-[#171717] p-4 sm:p-6 space-y-5">
+      <div className="rounded-lg border border-[#262626] bg-[#121212] p-4 sm:p-6 space-y-5">
         {/* Search Bar */}
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A3A3A3]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#888888]" />
           <input
             type="text"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search walkthroughs by title, command, CVE, technique, or body text..."
-            className="w-full rounded-md border border-[#303030] bg-[#090909] pl-10 pr-10 py-2.5 text-sm text-[#F5F5F5] placeholder-[#666666] focus:border-[#34D399] focus:outline-none transition-colors font-sans"
+            className="w-full rounded-md border border-[#262626] bg-[#090909] pl-10 pr-10 py-2.5 text-sm text-[#F5F5F5] placeholder-[#666666] focus:border-[#34D399] focus:outline-none transition-colors font-sans"
           />
           {query && (
             <button
               type="button"
               onClick={() => handleQueryChange("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#888888] hover:text-[#F5F5F5] transition-colors"
               title="Clear search"
             >
               <X className="h-4 w-4" />
@@ -206,7 +206,7 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
         <div className="space-y-4">
           {/* Platform Pills */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span className="text-[#A3A3A3] flex items-center gap-1 mr-1 text-[11px] uppercase tracking-wider">
+            <span className="text-[#888888] flex items-center gap-1 mr-1 text-[11px] uppercase tracking-wider">
               <Layers className="h-3 w-3 text-[#34D399]" />
               Platform:
             </span>
@@ -225,7 +225,7 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
                   className={`px-3 py-1 rounded text-xs transition-colors border ${
                     isSelected
                       ? "bg-[#34D399]/10 border-[#34D399] text-[#34D399] font-medium"
-                      : "bg-[#090909] border-[#303030] text-[#A3A3A3] hover:border-[#404040] hover:text-[#F5F5F5]"
+                      : "bg-[#090909] border-[#262626] text-[#888888] hover:border-[#404040] hover:text-[#F5F5F5]"
                   }`}
                 >
                   {p} <span className="opacity-60 text-[10px]">({count})</span>
@@ -235,17 +235,17 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
           </div>
 
           {/* Category & Difficulty Selectors */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#262626]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#1f1f1f]">
             {/* Category Dropdown */}
             <div className="space-y-1.5 font-mono text-xs">
-              <label className="text-[11px] text-[#A3A3A3] flex items-center gap-1 uppercase tracking-wider">
+              <label className="text-[11px] text-[#888888] flex items-center gap-1 uppercase tracking-wider">
                 <Filter className="h-3 w-3 text-[#34D399]" />
                 Category
               </label>
               <select
                 value={selectedCategory}
                 onChange={(e) => handleCategoryChange(e.target.value)}
-                className="w-full rounded border border-[#303030] bg-[#090909] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#34D399] focus:outline-none"
+                className="w-full rounded border border-[#262626] bg-[#090909] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#34D399] focus:outline-none"
               >
                 <option value="All">All Categories ({walkthroughs.length})</option>
                 {categories.map((cat) => {
@@ -261,14 +261,14 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
 
             {/* Difficulty Selector */}
             <div className="space-y-1.5 font-mono text-xs">
-              <label className="text-[11px] text-[#A3A3A3] flex items-center gap-1 uppercase tracking-wider">
+              <label className="text-[11px] text-[#888888] flex items-center gap-1 uppercase tracking-wider">
                 <Shield className="h-3 w-3 text-[#34D399]" />
                 Difficulty
               </label>
               <select
                 value={selectedDifficulty}
                 onChange={(e) => handleDifficultyChange(e.target.value)}
-                className="w-full rounded border border-[#303030] bg-[#090909] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#34D399] focus:outline-none"
+                className="w-full rounded border border-[#262626] bg-[#090909] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#34D399] focus:outline-none"
               >
                 {difficulties.map((diff) => {
                   const count =
@@ -287,8 +287,8 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
         </div>
 
         {/* Status bar & Active Filters */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#262626] font-mono text-xs">
-          <div className="text-[#A3A3A3]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1f1f1f] font-mono text-xs">
+          <div className="text-[#888888]">
             Showing{" "}
             <span className="text-[#34D399] font-semibold">
               {filteredWalkthroughs.length}
@@ -300,7 +300,7 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-[11px] text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-[11px] text-[#888888] hover:text-[#F5F5F5] transition-colors underline underline-offset-4"
             >
               <X className="h-3 w-3" />
               <span>Reset all filters</span>
@@ -311,36 +311,36 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
 
       {/* Results List */}
       {filteredWalkthroughs.length === 0 ? (
-        <div className="rounded-lg border border-[#303030] bg-[#171717] p-12 text-center space-y-4 font-mono">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#202020] text-[#A3A3A3] border border-[#303030]">
+        <div className="rounded-lg border border-[#262626] bg-[#121212] p-12 text-center space-y-4 font-mono">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#1a1a1a] text-[#888888] border border-[#262626]">
             <Search className="h-6 w-6" />
           </div>
           <div className="space-y-1">
             <h3 className="text-base font-semibold text-[#F5F5F5]">
               No walkthroughs match your filter criteria
             </h3>
-            <p className="text-xs text-[#A3A3A3] max-w-md mx-auto">
+            <p className="text-xs text-[#888888] max-w-md mx-auto">
               Try adjusting your search terms, removing filters, or resetting to view all available walkthroughs.
             </p>
           </div>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#202020] border border-[#303030] text-xs text-[#34D399] hover:bg-[#282828] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#1a1a1a] border border-[#262626] text-xs text-[#34D399] hover:bg-[#222222] transition-colors"
           >
             <X className="h-3.5 w-3.5" />
             <span>Clear all filters</span>
           </button>
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {filteredWalkthroughs.map((w) => (
             <article
               key={w.slug}
-              className="group rounded-lg border border-[#303030] bg-[#171717] p-6 sm:p-7 space-y-4 hover:border-[#34D399]/40 transition-colors"
+              className="group rounded-lg border border-[#262626] bg-[#121212] p-6 space-y-4 hover:border-[#34D399]/40 transition-colors"
             >
               {/* Card Meta Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#262626] pb-3.5 font-mono text-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1f1f1f] pb-3.5 font-mono text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[#34D399] font-medium">{w.platform}</span>
                   <span className="text-[#404040]">/</span>
@@ -354,20 +354,20 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
                         ? "border-amber-500/30 text-amber-400 bg-amber-950/20"
                         : w.difficulty === "Hard"
                         ? "border-rose-500/30 text-rose-400 bg-rose-950/20"
-                        : "border-[#404040] text-[#A3A3A3] bg-[#202020]"
+                        : "border-[#333333] text-[#888888] bg-[#181818]"
                     }`}
                   >
                     {w.difficulty}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 text-[11px] text-[#888888]">
+                <div className="flex items-center gap-3 text-[11px] text-[#737373]">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
                     {w.date}
                   </span>
                   <span>•</span>
-                  <span className="text-[#F5F5F5] inline-flex items-center gap-1">
+                  <span className="text-[#D4D4D4] inline-flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3 text-[#34D399]" />
                     {w.flagsCaptured}
                   </span>
@@ -376,7 +376,7 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
 
               {/* Title & Excerpt */}
               <div className="space-y-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#F5F5F5] leading-snug">
                   <Link
                     href={`/writeups/${w.slug}`}
                     className="group-hover:text-[#34D399] transition-colors"
@@ -384,28 +384,28 @@ export function WriteupLibrary({ walkthroughs }: WriteupLibraryProps) {
                     {w.title}
                   </Link>
                 </h2>
-                <p className="text-sm text-[#A3A3A3] font-sans leading-relaxed line-clamp-3">
+                <p className="text-sm text-[#A3A3A3] font-sans leading-relaxed line-clamp-2">
                   {w.summary}
                 </p>
               </div>
 
               {/* Card Footer Indicators */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-xs border-t border-[#262626]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-xs border-t border-[#1f1f1f]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#303030] text-[11px] text-[#A3A3A3]">
+                  <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#262626] text-[11px] text-[#888888]">
                     <Terminal className="h-3 w-3 text-[#34D399]" />
                     <span>OS: {w.targetOS}</span>
                   </span>
 
                   {w.cvss && (
-                    <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#303030] text-[11px] text-[#A3A3A3]">
+                    <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#262626] text-[11px] text-[#888888]">
                       <Shield className="h-3 w-3 text-[#34D399]" />
                       <span>CVSS {w.cvss.score} ({w.cvss.severity})</span>
                     </span>
                   )}
 
                   {w.mitreAttack.length > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#303030] text-[11px] text-[#A3A3A3]">
+                    <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2.5 py-1 border border-[#262626] text-[11px] text-[#888888]">
                       <span>{w.mitreAttack.length} MITRE TTPs</span>
                     </span>
                   )}

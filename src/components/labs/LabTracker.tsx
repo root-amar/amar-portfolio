@@ -49,21 +49,21 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by challenge name, technique, or category..."
-            className="w-full rounded border border-[#303030] bg-[#171717] py-2 pl-9 pr-4 text-xs font-mono text-[#F5F5F5] placeholder-[#A3A3A3] focus:border-[#34D399] focus:outline-none"
+            className="w-full rounded border border-[#262626] bg-[#121212] py-2 pl-9 pr-4 text-xs font-mono text-[#F5F5F5] placeholder-[#737373] focus:border-[#34D399] focus:outline-none"
           />
         </div>
 
         {/* Filter controls */}
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
           {/* Platform filter tabs */}
-          <div className="flex rounded border border-[#303030] bg-[#171717] p-0.5">
+          <div className="flex rounded border border-[#262626] bg-[#121212] p-0.5">
             {platforms.map((p) => (
               <button
                 key={p}
                 onClick={() => setPlatformOverride(p)}
                 className={`px-3 py-1 rounded transition-colors ${
                   selectedPlatform.toLowerCase() === p.toLowerCase()
-                    ? "bg-[#202020] text-[#34D399] font-medium"
+                    ? "bg-[#1f1f1f] text-[#34D399] font-medium"
                     : "text-[#A3A3A3] hover:text-[#F5F5F5]"
                 }`}
               >
@@ -73,7 +73,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
           </div>
 
           {/* Difficulty filter dropdown */}
-          <div className="flex items-center gap-1.5 rounded border border-[#303030] bg-[#171717] px-3 py-1 text-[#A3A3A3]">
+          <div className="flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-3 py-1 text-[#A3A3A3]">
             <Filter className="h-3 w-3" />
             <select
               value={selectedDifficulty}
@@ -81,7 +81,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
               className="bg-transparent text-xs text-[#F5F5F5] focus:outline-none cursor-pointer"
             >
               {difficulties.map((d) => (
-                <option key={d} value={d} className="bg-[#171717] text-[#F5F5F5]">
+                <option key={d} value={d} className="bg-[#121212] text-[#F5F5F5]">
                   Difficulty: {d}
                 </option>
               ))}
@@ -110,10 +110,10 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
       </div>
 
       {/* Usable Table View (Desktop & Tablet) */}
-      <div className="hidden sm:block overflow-hidden rounded-lg border border-[#303030] bg-[#171717]">
+      <div className="hidden sm:block overflow-hidden rounded-lg border border-[#262626] bg-[#121212]">
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-xs">
-            <thead className="border-b border-[#303030] bg-[#202020] text-[#A3A3A3] uppercase text-[10px] tracking-wider">
+            <thead className="border-b border-[#262626] bg-[#181818] text-[#A3A3A3] uppercase text-[10px] tracking-wider">
               <tr>
                 <th className="py-3 px-4">Challenge / Lab Name</th>
                 <th className="py-3 px-4">Platform</th>
@@ -124,7 +124,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
                 <th className="py-3 px-4 text-right">Write-up</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#303030] text-[#F5F5F5]">
+            <tbody className="divide-y divide-[#262626] text-[#F5F5F5]">
               {filteredLabs.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-[#A3A3A3]">
@@ -135,7 +135,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
                 filteredLabs.map((lab) => (
                   <tr
                     key={lab.id}
-                    className="hover:bg-[#202020]/60 transition-colors group"
+                    className="hover:bg-[#181818]/60 transition-colors group"
                   >
                     <td className="py-3.5 px-4 font-semibold text-[#F5F5F5]">
                       <div className="space-y-1">
@@ -144,7 +144,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
                           {lab.techniques.slice(0, 2).map((tech) => (
                             <span
                               key={tech}
-                              className="rounded bg-[#090909] px-1.5 py-0.2 border border-[#303030]"
+                              className="rounded bg-[#090909] px-1.5 py-0.2 border border-[#262626]"
                             >
                               {tech}
                             </span>
@@ -153,7 +153,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
                       </div>
                     </td>
                     <td className="py-3.5 px-4 text-[#A3A3A3]">
-                      <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2 py-0.5 border border-[#303030] text-[11px]">
+                      <span className="inline-flex items-center gap-1 rounded bg-[#090909] px-2 py-0.5 border border-[#262626] text-[11px]">
                         <Shield className="h-2.5 w-2.5 text-[#34D399]" />
                         {lab.platform}
                       </span>
@@ -207,14 +207,14 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
       {/* Accessible List / Cards View for Mobile */}
       <div className="sm:hidden space-y-3">
         {filteredLabs.length === 0 ? (
-          <div className="py-8 text-center text-xs font-mono text-[#A3A3A3] rounded border border-[#303030] bg-[#171717]">
+          <div className="py-8 text-center text-xs font-mono text-[#A3A3A3] rounded border border-[#262626] bg-[#121212]">
             No challenges match filters.
           </div>
         ) : (
           filteredLabs.map((lab) => (
             <div
               key={lab.id}
-              className="rounded-lg border border-[#303030] bg-[#171717] p-4 space-y-2.5 font-mono text-xs"
+              className="rounded-lg border border-[#262626] bg-[#121212] p-4 space-y-2.5 font-mono text-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <h4 className="font-semibold text-[#F5F5F5]">{lab.name}</h4>
@@ -239,7 +239,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
                 <span className="text-[#34D399]">{lab.flagsOrPoints}</span>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#303030]">
+              <div className="flex items-center justify-between pt-2 border-t border-[#262626]">
                 <span className="flex items-center gap-1 text-[#34D399] text-[11px]">
                   <CheckCircle2 className="h-3 w-3" />
                   {lab.status}

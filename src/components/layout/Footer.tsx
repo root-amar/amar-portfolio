@@ -18,13 +18,13 @@ function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#303030] bg-[#090909] text-[#A3A3A3] text-xs font-mono mt-auto">
+    <footer className="border-t border-[#262626] bg-[#090909] text-[#A3A3A3] text-xs font-mono mt-auto">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#303030]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#262626]">
           {/* Identity & Scope */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-[#F5F5F5]">
-              <div className="flex h-5 w-5 items-center justify-center rounded border border-[#303030] bg-[#171717] text-[#34D399]">
+              <div className="flex h-5 w-5 items-center justify-center rounded border border-[#262626] bg-[#121212] text-[#34D399]">
                 <Shield className="h-3 w-3" />
               </div>
               <span className="font-semibold text-sm">Amar P.</span>

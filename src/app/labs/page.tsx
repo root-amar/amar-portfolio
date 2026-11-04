@@ -12,7 +12,7 @@ export default function LabsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 space-y-10">
       {/* Header */}
-      <div className="space-y-3 border-b border-[#303030] pb-6">
+      <div className="space-y-3 border-b border-[#262626] pb-6">
         <div className="flex items-center gap-2 text-xs font-mono text-[#34D399] uppercase tracking-wider">
           <Shield className="h-3.5 w-3.5" />
           <span>Practical Evaluation Index</span>
@@ -26,15 +26,15 @@ export default function LabsPage() {
 
         {/* Quick Summary Pill Bar */}
         <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs text-[#A3A3A3]">
-          <div className="flex items-center gap-1.5 rounded bg-[#171717] px-3 py-1 border border-[#303030]">
+          <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
             <span className="text-[#F5F5F5] font-semibold">21</span>
             <span>Total Completed Labs</span>
           </div>
-          <div className="flex items-center gap-1.5 rounded bg-[#171717] px-3 py-1 border border-[#303030]">
+          <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
             <span className="text-[#34D399] font-semibold">35</span>
             <span>Flags Captured</span>
           </div>
-          <div className="flex items-center gap-1.5 rounded bg-[#171717] px-3 py-1 border border-[#303030]">
+          <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
             <span className="text-[#F5F5F5] font-semibold">2,050+</span>
             <span>CTF Points</span>
           </div>
