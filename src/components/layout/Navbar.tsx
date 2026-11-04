@@ -7,9 +7,8 @@ import { Menu, X, Terminal } from "lucide-react";
 
 const navLinks = [
   { name: "Projects", href: "/#projects" },
-  { name: "Lab Tracker", href: "/labs" },
-  { name: "Knowledge Base", href: "/knowledge" },
   { name: "Write-ups", href: "/writeups" },
+  { name: "Knowledge Base", href: "/knowledge" },
   { name: "About", href: "/about" },
 ];
 

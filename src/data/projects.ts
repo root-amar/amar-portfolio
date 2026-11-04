@@ -15,6 +15,8 @@ export const featuredProjects: Project[] = [
       "Comprehensive hands-on penetration testing across assessment methodologies, network reconnaissance, host-based exploitation, and web application security.",
     tags: ["eJPT v2", "Nmap & Recon", "Host Exploitation", "Web Pentesting", "Metasploit"],
     coverImage: "/images/logos/ejpt-badge.jpg",
+    screenshot: "/images/ejpt/Screenshot 2026-10-28 114413.png",
+    logoImage: "/images/logos/ejpt-badge.jpg",
     imageBg: "bg-[#090909]",
     links: {
       primaryText: "View eJPT Labs",
@@ -37,6 +39,8 @@ export const featuredProjects: Project[] = [
       "Vulnerability root-cause analysis and proof-of-concept exploits covering SSTI, IDOR, command injection, nested archive analysis, and LLM safeguard bypasses.",
     tags: ["OWASP Top 10", "Linux Internals", "SSTI to RCE", "Offensive AI", "Cron PrivEsc"],
     coverImage: "/images/logos/pentest-garage-ninja.png",
+    screenshot: "/images/pentest-garage/Screenshot_2026-10-23_02-22-41.png",
+    logoImage: "/images/logos/pentest-garage-ninja.png",
     imageBg: "bg-[#090909]",
     links: {
       primaryText: "Explore Challenges",
@@ -59,7 +63,9 @@ export const featuredProjects: Project[] = [
       "Full compromise narrative starting with Apache directory indexing, Squid password cracking, encrypted Borg backup recovery, and sudo command substitution privilege escalation.",
     tags: ["TryHackMe", "Borg Backup", "Sudo GTFOBins", "John the Ripper", "Linux"],
     coverImage: "/images/logos/tryhackme-logo.png",
-    imageBg: "bg-[#ffffff]",
+    screenshot: "/images/cyborg/Screenshot_2026-09-30_02-44-16.png",
+    logoImage: "/images/logos/tryhackme-logo.png",
+    imageBg: "bg-white",
     links: {
       primaryText: "Read Full Walkthrough",
       primaryHref: "/writeups/cyborg",

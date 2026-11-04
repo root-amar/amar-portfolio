@@ -38,10 +38,10 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* 3 Featured Project Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        {/* Featured Projects - Editorial Alternating Showcase */}
+        <div className="space-y-10 sm:space-y-12">
+          {featuredProjects.map((project, idx) => (
+            <ProjectCard key={project.id} project={project} index={idx} />
           ))}
         </div>
       </section>
