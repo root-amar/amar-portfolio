@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Marked } from "marked";
 import hljs from "highlight.js";
 
@@ -56,11 +57,30 @@ export function renderMarkdown(content: string): string {
 </div>\n`;
       },
 
-      table({ header, rows }) {
+      table(token: any) {
+        let headerCells = "";
+        for (let r = 0; r < token.header.length; r++) {
+          headerCells += this.tablecell(token.header[r]);
+        }
+        const headerRow = this.tablerow({ text: headerCells });
+
+        let bodyRows = "";
+        for (let r = 0; r < token.rows.length; r++) {
+          const row = token.rows[r];
+          let rowCells = "";
+          for (let i = 0; i < row.length; i++) {
+            rowCells += this.tablecell(row[i]);
+          }
+          bodyRows += this.tablerow({ text: rowCells });
+        }
+
+        const tbody = bodyRows ? `<tbody>${bodyRows}</tbody>` : "";
         return `<div class="my-6 overflow-x-auto rounded-lg border border-[#303030]">
   <table class="w-full text-left font-mono text-xs text-[#A3A3A3] border-collapse">
-    <thead class="bg-[#171717] text-[#F5F5F5] border-b border-[#303030]">${header}</thead>
-    <tbody class="divide-y divide-[#303030] bg-[#0f0f0f]">${rows}</tbody>
+    <thead class="bg-[#171717] text-[#F5F5F5] border-b border-[#303030]">
+      ${headerRow}
+    </thead>
+    ${tbody}
   </table>
 </div>\n`;
       },
@@ -82,3 +102,4 @@ export function renderMarkdown(content: string): string {
 
   return marked.parse(content) as string;
 }
+
