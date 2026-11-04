@@ -10,6 +10,7 @@ export interface Project {
   description: string;
   tags: string[];
   coverImage: string;
+  imageBg?: string;
   links: {
     primaryText: string;
     primaryHref: string;

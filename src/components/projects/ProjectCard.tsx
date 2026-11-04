@@ -10,18 +10,24 @@ interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group flex flex-col justify-between rounded-lg border border-[#303030] bg-[#171717] overflow-hidden transition-all duration-200 hover:border-[#34D399]/40">
-      {/* Real Screenshot Preview */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#303030] bg-[#090909]" style={{ position: "relative" }}>
-        <Image
-          src={project.coverImage}
-          alt={`Screenshot from ${project.title}`}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-top opacity-90 transition-transform duration-300 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent opacity-80" />
+      {/* Official Project Logo Area */}
+      <div
+        className={`relative aspect-[16/9] w-full overflow-hidden border-b border-[#303030] ${project.imageBg || "bg-[#090909]"} flex items-center justify-center p-6`}
+        style={{ position: "relative" }}
+      >
+        <div className="relative w-full h-full max-w-[85%] max-h-[85%]">
+          <Image
+            src={project.coverImage}
+            alt={`${project.title} official logo`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-contain transition-transform duration-200 group-hover:scale-105"
+            priority
+          />
+        </div>
 
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded bg-[#090909]/90 border border-[#303030] px-2 py-0.5 text-[11px] font-mono text-[#F5F5F5] backdrop-blur-sm">
+        {/* Platform Badge */}
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded bg-[#090909]/90 border border-[#303030] px-2 py-0.5 text-[11px] font-mono text-[#F5F5F5] backdrop-blur-sm">
           <Shield className="h-3 w-3 text-[#34D399]" />
           <span>{project.platform}</span>
         </div>
