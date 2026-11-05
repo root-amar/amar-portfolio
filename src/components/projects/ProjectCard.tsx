@@ -40,10 +40,14 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
             <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
                 src={imageSource}
-                alt={`${project.title} authentic lab screenshot and evidence`}
+                alt={`${project.title} project image`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                className={`${
+                  project.id === "ine-ejpt"
+                    ? "object-contain"
+                    : "object-cover object-top"
+                } transition-transform duration-500 group-hover:scale-[1.02]`}
                 priority={index === 0}
               />
             </div>
