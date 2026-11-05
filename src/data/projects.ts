@@ -39,8 +39,8 @@ export const featuredProjects: Project[] = [
     description:
       "Vulnerability root-cause analysis and proof-of-concept exploits covering SSTI, IDOR, command injection, nested archive analysis, and LLM safeguard bypasses.",
     tags: ["OWASP Top 10", "Linux Internals", "SSTI to RCE", "Offensive AI", "Cron PrivEsc"],
-    coverImage: "/images/logos/pentest-garage-ninja.png",
-    screenshot: "/images/pentest-garage/Screenshot_2026-10-23_02-22-41.png",
+    coverImage: "/image/pentest-garage.png",
+    screenshot: "/image/pentest-garage.png",
     logoImage: "/images/logos/pentest-garage-ninja.png",
     imageBg: "bg-[#090909]",
     links: {
@@ -64,8 +64,8 @@ export const featuredProjects: Project[] = [
     description:
       "Full compromise narrative starting with Apache directory indexing, Squid password cracking, encrypted Borg backup recovery, and sudo command substitution privilege escalation.",
     tags: ["TryHackMe", "Borg Backup", "Sudo GTFOBins", "John the Ripper", "Linux"],
-    coverImage: "/images/logos/tryhackme-logo.png",
-    screenshot: "/images/cyborg/Screenshot_2026-09-30_02-44-16.png",
+    coverImage: "/image/tryhackme.png",
+    screenshot: "/image/tryhackme.png",
     logoImage: "/images/logos/tryhackme-logo.png",
     imageBg: "bg-white",
     links: {

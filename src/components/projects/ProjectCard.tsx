@@ -34,20 +34,16 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
           isReversed ? "lg:grid-flow-dense" : ""
         }`}
       >
-        {/* Authentic Screenshot Surface (Clean 1px border frame, no fake chrome) */}
+        {/* Authentic Project Image Surface (Consistent height, object-contain, dark background) */}
         <div className={`lg:col-span-7 ${isReversed ? "lg:col-start-6" : ""}`}>
-          <div className="relative rounded-lg border border-[#262626] bg-[#0c0c0c] overflow-hidden group">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <div className="relative rounded-lg border border-[#262626] bg-[#0c0c0c] overflow-hidden">
+            <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
               <Image
                 src={imageSource}
                 alt={`${project.title} project image`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-                className={`${
-                  project.id === "ine-ejpt"
-                    ? "object-contain"
-                    : "object-cover object-top"
-                } transition-transform duration-500 group-hover:scale-[1.02]`}
+                className="object-contain"
                 priority={index === 0}
               />
             </div>
