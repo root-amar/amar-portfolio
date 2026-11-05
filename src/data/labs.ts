@@ -63,6 +63,18 @@ export const allLabs: LabItem[] = [
     techniques: ["WebDAV Exploitation", "SMB Null Sessions", "RDP Protocol Access"],
   },
   {
+    id: "ine-system-ctf-2",
+    name: "System-Host Based Attacks CTF 2",
+    platform: "INE",
+    trackOrCategory: "Host & Network Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "4 / 4 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-system-host-based-attacks-ctf-2",
+    techniques: ["Shellshock (CVE-2014-6271)", "libssh Auth Bypass", "SUID Path Hijacking", "Linux PrivEsc"],
+  },
+  {
     id: "ine-exploitation-ctf-1",
     name: "Exploitation CTF 1",
     platform: "INE",

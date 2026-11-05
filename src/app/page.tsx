@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { featuredProjects } from "@/data/projects";
+import { allLabs } from "@/data/labs";
 import walkthroughsData from "@/data/walkthroughs-index.json";
 import { knowledgeItems } from "@/data/knowledge";
 import { ArrowRight } from "lucide-react";
@@ -33,7 +34,7 @@ export default function HomePage() {
             href="/labs"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A3A3A3] hover:text-[#34D399] transition-colors"
           >
-            <span>View all 21 completed labs</span>
+            <span>View all {allLabs.length} completed labs</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -61,7 +62,7 @@ export default function HomePage() {
             href="/writeups"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A3A3A3] hover:text-[#34D399] transition-colors"
           >
-            <span>All write-ups (21)</span>
+            <span>All write-ups ({walkthroughsData.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

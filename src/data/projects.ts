@@ -7,8 +7,8 @@ export const featuredProjects: Project[] = [
     subtitle: "eLearnSecurity Junior Penetration Tester (PTS) Track",
     platform: "INE",
     stats: [
-      { label: "Completed Labs", value: "8 / 8 (100%)" },
-      { label: "Flags Captured", value: "33 / 33" },
+      { label: "Completed Labs", value: "9 / 9 (100%)" },
+      { label: "Flags Captured", value: "37 / 37" },
       { label: "Standard", value: "MITRE ATT&CK" },
     ],
     description:

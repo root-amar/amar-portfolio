@@ -27,11 +27,11 @@ export default function LabsPage() {
         {/* Quick Summary Pill Bar */}
         <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs text-[#A3A3A3]">
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#F5F5F5] font-semibold">21</span>
+            <span className="text-[#F5F5F5] font-semibold">{allLabs.length}</span>
             <span>Total Completed Labs</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#34D399] font-semibold">35</span>
+            <span className="text-[#34D399] font-semibold">39</span>
             <span>Flags Captured</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
