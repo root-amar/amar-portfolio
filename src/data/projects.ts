@@ -23,6 +23,7 @@ export const featuredProjects: Project[] = [
       primaryHref: "/labs?platform=INE",
       secondaryText: "Read Write-up",
       secondaryHref: "/writeups/ejpt-exploitation-ctf-1",
+      repoHref: "https://github.com/root-amar/INE",
     },
   },
   {
@@ -47,6 +48,7 @@ export const featuredProjects: Project[] = [
       primaryHref: "/labs?platform=Pentest+Garage",
       secondaryText: "Read PrivEsc Write-up",
       secondaryHref: "/writeups/level-26-scheduled-task-privesc",
+      repoHref: "https://github.com/root-amar/pentest-garage-walkthroughs",
     },
   },
   {
@@ -71,6 +73,7 @@ export const featuredProjects: Project[] = [
       primaryHref: "/writeups/cyborg",
       secondaryText: "Machine Tracker",
       secondaryHref: "/labs?platform=TryHackMe",
+      repoHref: "https://github.com/root-amar/tryhackme-walkthroughs",
     },
   },
 ];

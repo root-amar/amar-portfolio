@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Shield, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -24,10 +24,9 @@ export function Footer() {
           {/* Identity & Scope */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-[#F5F5F5]">
-              <div className="flex h-5 w-5 items-center justify-center rounded border border-[#262626] bg-[#121212] text-[#34D399]">
-                <Shield className="h-3 w-3" />
-              </div>
-              <span className="font-semibold text-sm">Amar P.</span>
+              <span className="font-semibold text-sm tracking-tight">Amar P.</span>
+              <span className="text-[#525252]">·</span>
+              <span className="text-[#34D399] text-xs">Security Research</span>
             </div>
             <p className="text-xs text-[#A3A3A3] leading-relaxed font-sans">
               Ethical Hacker & Security Researcher. Documenting offensive security methodology, vulnerability root-cause analysis, and practical penetration testing.

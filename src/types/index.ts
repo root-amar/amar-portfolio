@@ -18,6 +18,7 @@ export interface Project {
     primaryHref: string;
     secondaryText?: string;
     secondaryHref?: string;
+    repoHref?: string;
   };
 }
 

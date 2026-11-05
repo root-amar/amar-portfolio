@@ -36,32 +36,71 @@ export default function AboutPage() {
     {
       category: "Penetration Testing",
       icon: Terminal,
-      description: "Exploitation frameworks, vulnerability verification, and password cracking",
-      tools: ["Metasploit", "ExploitDB", "MSFvenom", "John the Ripper", "Hashcat"],
+      description: "Exploitation frameworks, payload delivery, credential attacks, and authentication testing",
+      tools: [
+        "Metasploit Framework",
+        "MSFvenom",
+        "Exploit-DB / Searchsploit",
+        "THC-Hydra",
+        "John the Ripper",
+        "Cadaver (WebDAV)",
+        "DAVTest",
+      ],
     },
     {
       category: "Web Application Security",
       icon: Globe,
-      description: "OWASP Top 10 flaw assessment, template injection, and API auditing",
-      tools: ["Burp Suite", "SQLmap", "Feroxbuster", "Gobuster", "Nikto", "OWASP Top 10"],
+      description: "OWASP Top 10 vulnerabilities, server-side template injection, API security, and directory enumeration",
+      tools: [
+        "Burp Suite",
+        "SQLmap",
+        "DIRB",
+        "Gobuster",
+        "Feroxbuster",
+        "Nikto",
+        "OWASP Top 10",
+        "Wappalyzer",
+      ],
     },
     {
       category: "Network Reconnaissance",
       icon: Server,
-      description: "Host discovery, service versioning, protocol auditing, and packet analysis",
-      tools: ["Nmap (NSE)", "Wireshark", "Netcat", "Arping", "SMBclient"],
+      description: "Host discovery, port scanning, service versioning, protocol auditing, and packet analysis",
+      tools: [
+        "Nmap (NSE Scripts)",
+        "Wireshark",
+        "Netcat",
+        "Arping",
+        "SMBclient",
+        "RPCclient",
+        "Enum4linux",
+      ],
     },
     {
-      category: "Linux & Privilege Escalation",
+      category: "Linux and Privilege Escalation",
       icon: Lock,
-      description: "System internals auditing, cron job analysis, SUID wrappers, and sudo GTFOBins",
-      tools: ["Kali Linux", "Linux Internals", "Sudo GTFOBins", "Cron PrivEsc", "LinPEAS"],
+      description: "Linux internals, SUID path hijacking, sudoers misconfigurations, cron job analysis, and swap forensics",
+      tools: [
+        "Kali Linux",
+        "LinPEAS",
+        "Sudo GTFOBins",
+        "SUID Binaries",
+        "Cron Auditing",
+        "GNU Strings",
+        "Bash Scripting",
+      ],
     },
     {
-      category: "Security Research & Reporting",
+      category: "Security Research and Reporting",
       icon: FileCode,
-      description: "Quantitative vulnerability scoring, industry framework mapping, and reproducible PoCs",
-      tools: ["MITRE ATT&CK®", "CVSS v3.1", "Markdown", "Git & GitHub"],
+      description: "Vulnerability risk quantification, enterprise threat mapping, and reproducible documentation",
+      tools: [
+        "MITRE ATT&CK® Enterprise",
+        "CVSS v3.1 Scoring",
+        "NIST SP 800-115",
+        "Markdown",
+        "Git & GitHub",
+      ],
     },
   ];
 
@@ -69,13 +108,13 @@ export default function AboutPage() {
     {
       institution: "Kristu Jayanti Deemed to be University, Bangalore",
       qualification: "BSc Computer Science with Electronics",
-      period: "2023 – 2026",
+      period: "2023–2026",
       status: "Undergraduate Program",
     },
     {
       institution: "Kendriya Vidyalaya, Kanhangad",
       qualification: "Higher Secondary Education",
-      period: "2021 – 2023",
+      period: "2021–2023",
       status: "Senior Secondary",
     },
   ];
@@ -84,30 +123,29 @@ export default function AboutPage() {
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-14 space-y-16">
       {/* 1. Header & Identity */}
       <div className="space-y-4 border-b border-[#262626] pb-8">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#34D399] uppercase tracking-wider">
-          <Shield className="h-3.5 w-3.5" />
-          <span>Profile &amp; Background</span>
+        <div className="text-xs font-mono uppercase tracking-widest text-[#34D399]">
+          Profile &amp; Background
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#F5F5F5]">
           About Amar P.
         </h1>
-        <p className="text-lg text-[#34D399] font-mono">
+        <p className="text-lg text-[#A3A3A3] font-mono">
           Ethical Hacker &amp; Security Researcher
         </p>
       </div>
 
-      {/* 2. Personal Introduction */}
-      <section className="space-y-6 text-base text-[#A3A3A3] font-sans leading-relaxed">
-        <p className="text-lg text-[#F5F5F5] font-normal leading-relaxed">
+      {/* 2. Personal Introduction & Research Philosophy */}
+      <section className="space-y-5 text-base text-[#A3A3A3] font-sans leading-relaxed">
+        <p className="text-lg sm:text-xl text-[#F5F5F5] font-normal leading-relaxed">
           &ldquo;I explore vulnerabilities, solve security challenges, and document what I learn through practical penetration testing.&rdquo;
         </p>
 
         <p>
-          I am a cybersecurity student and security researcher with a strong commitment to hands-on, reproducible technical research. Rather than relying on abstract theory or automated point-and-click tools, my approach focuses on deep command-line investigation, manual protocol interaction, source code analysis, and developing verifiable proof-of-concept exploits.
+          I am a cybersecurity student and security researcher with a strong commitment to practical, reproducible research. Rather than relying on abstract theory or automated point-and-click scanners, my approach focuses on deep command-line investigation, manual protocol interaction, source code analysis, and developing verifiable proof-of-concept exploits.
         </p>
 
         <p>
-          Across my research, every completed laboratory and challenge is documented from recon to remediation, including step-by-step terminal syntax, visual evidence, MITRE ATT&amp;CK® technique mappings, and defensive hardening measures.
+          Across all my research, every completed laboratory and challenge is documented from reconnaissance to remediation, including step-by-step terminal syntax, visual evidence, MITRE ATT&amp;CK® technique alignments, CVSS v3.1 scoring, and defensive hardening configurations.
         </p>
       </section>
 
@@ -115,14 +153,14 @@ export default function AboutPage() {
       <section className="space-y-6">
         <div className="flex items-center gap-2 border-b border-[#262626] pb-3">
           <GraduationCap className="h-4 w-4 text-[#34D399]" />
-          <h2 className="text-xl font-bold text-[#F5F5F5]">Education</h2>
+          <h2 className="text-xl font-bold text-[#F5F5F5] tracking-tight">Education</h2>
         </div>
 
         <div className="space-y-4">
           {education.map((item, idx) => (
             <div
               key={idx}
-              className="rounded-lg border border-[#262626] bg-[#121212]/80 p-5 sm:p-6 transition-colors hover:border-[#34D399]/40"
+              className="rounded-lg border border-[#262626] bg-[#121212]/70 p-5 sm:p-6 transition-colors hover:border-[#34D399]/40"
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <h3 className="text-base font-bold text-[#F5F5F5]">
@@ -143,11 +181,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Ethical Hacking Tech Stack */}
+      {/* 4. Dedicated Ethical Hacking Tech Stack */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 border-b border-[#262626] pb-3">
           <Terminal className="h-4 w-4 text-[#34D399]" />
-          <h2 className="text-xl font-bold text-[#F5F5F5]">
+          <h2 className="text-xl font-bold text-[#F5F5F5] tracking-tight">
             Ethical Hacking Tech Stack
           </h2>
         </div>
@@ -162,17 +200,15 @@ export default function AboutPage() {
             return (
               <div
                 key={stack.category}
-                className="rounded-lg border border-[#262626] bg-[#121212]/80 p-5 space-y-3 hover:border-[#34D399]/40 transition-colors"
+                className="rounded-lg border border-[#262626] bg-[#121212]/70 p-5 space-y-3 hover:border-[#34D399]/40 transition-colors"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-6 w-6 items-center justify-center rounded border border-[#262626] bg-[#181818] text-[#34D399]">
-                      <Icon className="h-3.5 w-3.5" />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#F5F5F5] font-mono">
-                      {stack.category}
-                    </h3>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-6 w-6 items-center justify-center rounded border border-[#262626] bg-[#171717] text-[#34D399]">
+                    <Icon className="h-3.5 w-3.5" />
                   </div>
+                  <h3 className="text-sm font-bold text-[#F5F5F5] font-mono">
+                    {stack.category}
+                  </h3>
                 </div>
 
                 <p className="text-xs text-[#737373] font-sans">
@@ -183,7 +219,7 @@ export default function AboutPage() {
                   {stack.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded bg-[#181818] border border-[#262626] px-2.5 py-0.5 text-xs font-mono text-[#A3A3A3]"
+                      className="rounded bg-[#171717] border border-[#262626] px-2.5 py-0.5 text-xs font-mono text-[#A3A3A3]"
                     >
                       {tool}
                     </span>
@@ -195,17 +231,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Active Security Research Domains */}
+      {/* 5. Security Research Interests */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 border-b border-[#262626] pb-3">
           <Shield className="h-4 w-4 text-[#34D399]" />
-          <h2 className="text-xl font-bold text-[#F5F5F5]">
+          <h2 className="text-xl font-bold text-[#F5F5F5] tracking-tight">
             Security Research Interests
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/80 p-4 space-y-2">
+          <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
               Web Application Pentesting
             </span>
@@ -214,16 +250,16 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/80 p-4 space-y-2">
+          <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
               Linux Systems &amp; PrivEsc
             </span>
             <p className="text-[#A3A3A3] font-sans text-xs leading-relaxed">
-              Sudoers misconfigurations, cron job hijacking, SUID wrappers, Vim swap forensics, and stream manipulation.
+              Sudoers misconfigurations, cron job hijacking, SUID binary hijacking, Vim swap forensics, and stream manipulation.
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/80 p-4 space-y-2">
+          <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
               Network Service Enumeration
             </span>
@@ -232,7 +268,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/80 p-4 space-y-2">
+          <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
               Offensive AI &amp; LLM Security
             </span>
@@ -244,7 +280,7 @@ export default function AboutPage() {
       </section>
 
       {/* 6. Ethics & Authorization Statement */}
-      <section className="space-y-4 rounded-lg border border-[#262626] bg-[#121212]/80 p-6 text-xs font-mono text-[#A3A3A3]">
+      <section className="space-y-4 rounded-lg border border-[#262626] bg-[#121212]/70 p-6 text-xs font-mono text-[#A3A3A3]">
         <div className="flex items-center gap-2 text-[#F5F5F5] font-semibold">
           <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
           <span>Code of Ethics &amp; Lab Authorization</span>
@@ -253,13 +289,13 @@ export default function AboutPage() {
           All testing, vulnerability research, and security evaluations showcased in this portfolio were conducted strictly within authorized CTF and certification laboratory networks provided by INE, Pentest Garage, and TryHackMe.
         </p>
         <p className="font-sans leading-relaxed">
-          I do not condone, perform, or support unauthorized testing against systems without explicit written consent.
+          I do not condone, perform, or support unauthorized testing against systems without explicit written consent from system owners.
         </p>
       </section>
 
       {/* 7. Action Links */}
       <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs border-t border-[#262626]">
-        <Link
+        <a
           href="https://github.com/root-amar"
           target="_blank"
           rel="noopener noreferrer"
@@ -267,7 +303,7 @@ export default function AboutPage() {
         >
           <GithubIcon className="h-4 w-4" />
           <span>GitHub: @root-amar</span>
-        </Link>
+        </a>
         <div className="flex items-center gap-4">
           <Link
             href="/writeups"
