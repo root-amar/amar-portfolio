@@ -30,6 +30,7 @@ const slugMap = {
   'INE/eJPT/Host & Network Penetration Testing/System-Host Based Attacks CTF 1': 'ine-system-host-based-attacks-ctf-1',
   'INE/eJPT/Host & Network Penetration Testing/System-Host Based Attacks CTF 2': 'ine-system-host-based-attacks-ctf-2',
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF1': 'ine-the-metasploit-framework-ctf-1',
+  'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF 2': 'ine-the-metasploit-framework-ctf-2',
   'INE/eJPT/Web Application Penetration Testing/Web Application Penetration Testing CTF 1': 'ine-web-application-penetration-testing-ctf-1',
 
   // Pentest Garage

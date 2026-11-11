@@ -99,6 +99,18 @@ export const allLabs: LabItem[] = [
     techniques: ["MSSQL xp_dirtree", "CLR Assembly RCE", "Token Impersonation (Incognito)", "SYSTEM PrivEsc"],
   },
   {
+    id: "ine-metasploit-ctf-2",
+    name: "The Metasploit Framework CTF 2",
+    platform: "INE",
+    trackOrCategory: "Host & Network Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "4 / 4 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-the-metasploit-framework-ctf-2",
+    techniques: ["RSYNC Daemon Enumeration", "Roxy-WI RCE (CVE-2022-31137)", "Meterpreter Shell", "Cron Task Forensics"],
+  },
+  {
     id: "ine-web-app-ctf-1",
     name: "Web Application Penetration Testing CTF 1",
     platform: "INE",
