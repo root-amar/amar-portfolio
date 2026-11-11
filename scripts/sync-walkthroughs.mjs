@@ -32,7 +32,6 @@ const slugMap = {
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF1': 'ine-the-metasploit-framework-ctf-1',
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF 2': 'ine-the-metasploit-framework-ctf-2',
   'INE/eJPT/Web Application Penetration Testing/Web Application Penetration Testing CTF 1': 'ine-web-application-penetration-testing-ctf-1',
-  'INE/eWPT/Web Application Pentesting Foundations/Introduction to Web Application Security Testing': 'ine-introduction-to-web-application-security-testing',
 
   // Pentest Garage
   'pentest_garage/AI/AI Prompt Safeguard Level 1': 'pg-ai-prompt-safeguard-level-1',
@@ -67,7 +66,7 @@ for (const root of walkRoots) {
     for (const ent of entries) {
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
-        if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'images' || ent.name === 'scripts') continue;
+        if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'images' || ent.name === 'scripts' || ent.name === 'eWPT') continue;
         scan(full);
       } else if (ent.name.endsWith('.md')) {
         const rel = path.relative(root.dir, full).replace(/\\/g, '/');
@@ -77,8 +76,6 @@ for (const root of walkRoots) {
           'eJPT/README.md',
           'eJPT/Host & Network Penetration Testing/README.md',
           'eJPT/Web Application Penetration Testing/README.md',
-          'eWPT/README.md',
-          'eWPT/Web Application Pentesting Foundations/README.md',
           'Linux Beginner/README.md',
           'Linux Intermediate/README.md'
         ].includes(rel);
@@ -129,7 +126,7 @@ for (const root of walkRoots) {
           category = 'Assessment Methodologies';
         } else if (walkDir.includes('Host & Network Penetration Testing')) {
           category = 'Host & Network Penetration Testing';
-        } else if (walkDir.includes('Web Application Penetration Testing') || walkDir.includes('Web Application Pentesting Foundations') || walkDir.includes('eWPT')) {
+        } else if (walkDir.includes('Web Application Penetration Testing')) {
           category = 'Web Application Penetration Testing';
         } else if (walkDir.includes('Web Security')) {
           category = 'Web Security';
