@@ -122,6 +122,18 @@ export const allLabs: LabItem[] = [
     writeupSlug: "ine-web-application-penetration-testing-ctf-1",
     techniques: ["Local File Inclusion (LFI)", "Directory Fuzzing", "Hydra HTTP POST", "SQL Injection"],
   },
+  {
+    id: "ine-intro-web-app-sec-ctf-1",
+    name: "Introduction to Web Application Security Testing CTF 1",
+    platform: "INE",
+    trackOrCategory: "Web Application Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "5 / 5 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-introduction-to-web-application-security-testing",
+    techniques: ["robots.txt Recon", "Gobuster Fuzzing", "Backup File Leakage", "Burp Suite Header Analysis", "REST API Verb Testing", "SQLite Injection"],
+  },
 
   // --- Pentest Garage Challenges ---
   {
