@@ -1,4 +1,7 @@
 import { Project } from "@/types";
+import { getEWPTStats } from "./projects/ine-ewpt";
+
+const ewptStats = getEWPTStats();
 
 export const featuredProjects: Project[] = [
   {
@@ -19,10 +22,34 @@ export const featuredProjects: Project[] = [
     logoImage: "/images/logos/ejpt-badge.jpg",
     imageBg: "bg-[#090909]",
     links: {
-      primaryText: "View eJPT Labs",
-      primaryHref: "/labs?platform=INE",
-      secondaryText: "Read Write-up",
-      secondaryHref: "/writeups/ejpt-exploitation-ctf-1",
+      primaryText: "View eJPT Project",
+      primaryHref: "/projects/ine-ejpt",
+      secondaryText: "Filter All Labs",
+      secondaryHref: "/labs?platform=INE",
+      repoHref: "https://github.com/root-amar/INE",
+    },
+  },
+  {
+    id: "ine-ewpt",
+    title: "INE – eWPT Labs",
+    subtitle: "Web Application Penetration Testing",
+    platform: "INE",
+    stats: [
+      { label: "Track", value: "eWPT (WAPT)" },
+      { label: "Documented Labs", value: `${ewptStats.completed} Completed` },
+      { label: "Curriculum", value: "OWASP & Web Security" },
+    ],
+    description:
+      "A practical web application security testing workspace documenting hands-on labs, vulnerability analysis, exploitation techniques and web penetration testing methodologies through the INE learning platform.",
+    tags: ["eWPT", "OWASP Top 10", "Web Pentesting", "SQL Injection", "Burp Suite"],
+    coverImage: "/images/projects/ine-ewpt.png",
+    screenshot: "/images/projects/ine-ewpt.png",
+    imageBg: "bg-[#0c0c0c]",
+    links: {
+      primaryText: "View eWPT Project",
+      primaryHref: "/projects/ine-ewpt",
+      secondaryText: "Track Overview",
+      secondaryHref: "/projects/ine-ewpt#overview",
       repoHref: "https://github.com/root-amar/INE",
     },
   },
