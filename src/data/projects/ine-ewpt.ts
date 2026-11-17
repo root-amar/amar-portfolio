@@ -156,7 +156,31 @@ export const ewptToolCatalog = [
  * }
  */
 export const ewptLabs: EWPTLab[] = [
-  // Empty state by default — add completed labs here as coursework progresses
+  {
+    id: "ewpt-web-fingerprinting-and-enumeration",
+    title: "Web Fingerprinting & Enumeration CTF 1",
+    category: "Web Application Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    completionDate: "2026-11-05",
+    toolsUsed: ["cURL", "Nikto", "HTTrack", "Browser Developer Tools", "Python", "Nmap"],
+    writeupRoute: "/writeups/ine-web-fingerprinting-and-enumeration",
+    evidenceImages: ["/images/projects/ine-ewpt.png"],
+    shortDescription: "Comprehensive web footprinting, crawler directive inspection, phpinfo() token recovery, unlinked staff backup discovery, HTTrack client-side asset analysis, .env credential leakage, and unrestricted DNS zone transfer.",
+    objective: "Audit NovaCMS v2.8.4 at target.ine.local, discover unlinked assets and credentials across robots.txt, phpinfo.php, and /staff/, exploit .env leakage, bypass login with default admin credentials, and execute full DNS AXFR zone transfer to capture all 8 flags.",
+    reconnaissance: "Inspected /robots.txt and /sitemap.xml to extract build reference FLAG1; performed automated vulnerability scanning with Nikto discovering phpinfo.php, open directory indexing on /staff/, and exposed production .env files.",
+    enumeration: "Extracted server provisioning tokens from phpinfo.php (FLAG2), dumped /staff/notes.txt (FLAG3) and /staff/credentials.bak, mirrored JavaScript assets with HTTrack to grep for build tokens (FLAG4), and verified DNS nameserver records with dig.",
+    vulnerabilityIdentification: "Identified information disclosure via robots.txt/sitemap, exposed diagnostics stubs (phpinfo.php), sensitive backup exposure (credentials.bak), hardcoded developer credentials in .env, factory-default administrative credentials (admin:admin), and misconfigured BIND DNS zone transfers.",
+    exploitationMethodology: "Replayed recovered staff credentials (sarah:N0v@T3ch2025) to access user dashboard (FLAG5); harvested temporary developer credentials (mike:m1k3_dev_2024) from .env to access developer dashboard (FLAG6); authenticated using factory-default admin credentials (admin:admin) to access administrative dashboard (FLAG7); executed full DNS AXFR zone transfer against 192.52.8.3:53 to extract hidden TXT records (FLAG8).",
+    findings: "Captured all 8 challenge flags across web reconnaissance, sensitive file disclosure, authentication bypass, and DNS zone transfer vectors.",
+    remediation: "Disable Apache directory indexing (Options -Indexes), block access to sensitive extensions (.env, .bak), purge diagnostic scripts (phpinfo.php) from production, enforce mandatory administrative password changes on deployment, and restrict DNS zone transfers (allow-transfer) using TSIG authentication.",
+    keyTakeaways: [
+      "Always inspect robots.txt and sitemap.xml for unlinked assets and developer build comments",
+      "Offline web mirroring with HTTrack enables fast recursive grepping of minified JS for embedded secrets",
+      "Production .env files and .bak backups are high-severity initial compromise vectors",
+      "Verify DNS nameservers for unauthenticated AXFR zone transfers that leak internal subnet architecture",
+    ],
+  },
 ];
 
 /**

@@ -149,22 +149,22 @@ export default function EWPTProjectPage() {
             </p>
           </div>
 
-          {/* Authentic Visual Evidence Banner */}
+          {/* Authentic Certification Badge Container */}
           <div className="lg:col-span-5 space-y-2">
-            <div className="relative rounded-lg border border-[#262626] bg-[#0c0c0c] overflow-hidden">
-              <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
+            <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-6 flex items-center justify-center">
+              <div className="relative aspect-square w-48 sm:w-56 overflow-hidden flex items-center justify-center">
                 <Image
-                  src="/images/projects/ine-ewpt.png"
-                  alt="Authentic INE Web Application Security Testing lab environment dashboard"
+                  src="/images/logos/ewpt-badge.png"
+                  alt="eLearnSecurity Web Application Penetration Tester Certification Badge"
                   fill
-                  sizes="(max-width: 768px) 100vw, 40vw"
+                  sizes="(max-width: 768px) 192px, 224px"
                   className="object-contain"
                   priority
                 />
               </div>
             </div>
             <p className="text-[11px] font-mono text-[#737373] text-center">
-              Figure 1: Authentic INE Web Application Security Testing lab environment interface.
+              eLearnSecurity Web Application Penetration Tester (eWPT)
             </p>
           </div>
         </div>

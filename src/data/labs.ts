@@ -123,6 +123,20 @@ export const allLabs: LabItem[] = [
     techniques: ["Local File Inclusion (LFI)", "Directory Fuzzing", "Hydra HTTP POST", "SQL Injection"],
   },
 
+  // --- INE eWPT Track ---
+  {
+    id: "ine-ewpt-fingerprinting-ctf-1",
+    name: "Web Fingerprinting & Enumeration CTF 1",
+    platform: "INE",
+    trackOrCategory: "Web Application Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "8 / 8 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-web-fingerprinting-and-enumeration",
+    techniques: ["Robots & Sitemap Recon", "Nikto Scanning", "Backup File Extraction", "Offline JS Mirroring", "DNS AXFR Zone Transfer"],
+  },
+
   // --- Pentest Garage Challenges ---
   {
     id: "pg-templates",

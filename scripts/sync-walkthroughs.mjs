@@ -32,6 +32,7 @@ const slugMap = {
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF1': 'ine-the-metasploit-framework-ctf-1',
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF 2': 'ine-the-metasploit-framework-ctf-2',
   'INE/eJPT/Web Application Penetration Testing/Web Application Penetration Testing CTF 1': 'ine-web-application-penetration-testing-ctf-1',
+  'INE/eWPT/Web Application Penetration Testing/web Fingerprinting and Enumeration': 'ine-web-fingerprinting-and-enumeration',
 
   // Pentest Garage
   'pentest_garage/AI/AI Prompt Safeguard Level 1': 'pg-ai-prompt-safeguard-level-1',
@@ -66,7 +67,8 @@ for (const root of walkRoots) {
     for (const ent of entries) {
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
-        if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'images' || ent.name === 'scripts' || ent.name === 'eWPT') continue;
+        if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'images' || ent.name === 'scripts') continue;
+        if (full.replace(/\\/g, '/').includes('eWPT/Web Application Pentesting Foundations')) continue;
         scan(full);
       } else if (ent.name.endsWith('.md')) {
         const rel = path.relative(root.dir, full).replace(/\\/g, '/');
@@ -76,6 +78,8 @@ for (const root of walkRoots) {
           'eJPT/README.md',
           'eJPT/Host & Network Penetration Testing/README.md',
           'eJPT/Web Application Penetration Testing/README.md',
+          'eWPT/README.md',
+          'eWPT/Web Application Penetration Testing/README.md',
           'Linux Beginner/README.md',
           'Linux Intermediate/README.md'
         ].includes(rel);
@@ -145,6 +149,7 @@ for (const root of walkRoots) {
         // 4. Difficulty
         let difficulty = null;
         const diffMatch = rawContent.match(/\*\*Difficulty:\*\*\s*(Easy|Medium|Hard|Insane)/i) ||
+                          rawContent.match(/Difficulty:<\/b>\s*([A-Za-z]+)/i) ||
                           rawContent.match(/\[Difficulty\s*-\s*([^\]]+)\]/i);
         if (diffMatch) {
           const rawDiff = diffMatch[1].trim();
@@ -175,9 +180,10 @@ for (const root of walkRoots) {
         let flagsCaptured = 'Completed';
         const flagMatch = rawContent.match(/Status\s*-\s*Solved\s*\(([^)]+)\)/i) ||
                           rawContent.match(/Points:\*\*\s*(\d+\s*pts?)/i) ||
+                          rawContent.match(/Flags%20Captured-([^-?]+)-/i) ||
                           rawContent.match(/Difficulty\s*-\s*Medium\s*\(([^)]+)\)/i);
         if (flagMatch) {
-          flagsCaptured = flagMatch[1].trim();
+          flagsCaptured = decodeURIComponent(flagMatch[1].trim());
         }
 
         // 9. Summary / Excerpt
@@ -204,10 +210,11 @@ for (const root of walkRoots) {
           const rows = mitreTableMatch[1].split('\n').filter(r => r.includes('|') && !r.includes(':---'));
           for (const r of rows) {
             const cols = r.split('|').map(c => c.trim()).filter(Boolean);
-            if (cols.length >= 3 && cols[1].startsWith('`T')) {
+            const idMatch = cols.length >= 2 ? cols[1].match(/(T\d+(?:\.\d+)?)/) : null;
+            if (cols.length >= 3 && idMatch) {
               mitreAttack.push({
                 tactic: cols[0].replace(/\*\*/g, ''),
-                techniqueId: cols[1].replace(/`/g, ''),
+                techniqueId: idMatch[1],
                 techniqueName: cols[2]
               });
             }
