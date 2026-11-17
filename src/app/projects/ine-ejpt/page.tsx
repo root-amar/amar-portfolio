@@ -177,8 +177,8 @@ export default function EJPTProjectPage() {
             <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-6 flex items-center justify-center">
               <div className="relative aspect-square w-48 sm:w-56 overflow-hidden flex items-center justify-center">
                 <Image
-                  src="/images/logos/ejpt-badge.jpg"
-                  alt="eLearnSecurity Junior Penetration Tester Certification Badge"
+                  src="/image/ejpt-v2-badge.png"
+                  alt="eJPT v2 Certification Badge"
                   fill
                   sizes="(max-width: 768px) 192px, 224px"
                   className="object-contain"
@@ -187,7 +187,7 @@ export default function EJPTProjectPage() {
               </div>
             </div>
             <p className="text-[11px] font-mono text-[#737373] text-center">
-              eLearnSecurity Junior Penetration Tester (eJPT v2)
+              eJPT v2 — Junior Penetration Tester
             </p>
           </div>
         </div>

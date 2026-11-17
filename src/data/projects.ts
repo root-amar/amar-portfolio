@@ -17,9 +17,9 @@ export const featuredProjects: Project[] = [
     description:
       "Comprehensive hands-on penetration testing across assessment methodologies, network reconnaissance, host-based exploitation, and web application security.",
     tags: ["eJPT v2", "Nmap & Recon", "Host Exploitation", "Web Pentesting", "Metasploit"],
-    coverImage: "/images/logos/ejpt-badge.jpg",
-    screenshot: "/images/logos/ejpt-badge.jpg",
-    logoImage: "/images/logos/ejpt-badge.jpg",
+    coverImage: "/image/ejpt-v2-badge.png",
+    screenshot: "/image/ejpt-v2-badge.png",
+    logoImage: "/image/ejpt-v2-badge.png",
     imageBg: "bg-[#090909]",
     links: {
       primaryText: "View eJPT Project",
