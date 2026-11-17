@@ -157,6 +157,32 @@ export const ewptToolCatalog = [
  */
 export const ewptLabs: EWPTLab[] = [
   {
+    id: "ewpt-intro-sec-testing-ctf-1",
+    title: "Introduction to Web Application Security Testing CTF 1",
+    category: "Web Application Pentesting Foundations",
+    difficulty: "Easy",
+    status: "Completed",
+    completionDate: "2026-11-05",
+    toolsUsed: ["cURL", "Gobuster", "Burp Suite", "Browser Developer Tools"],
+    writeupRoute: "/writeups/ine-introduction-to-web-application-security-testing",
+    evidenceImages: ["/images/walkthroughs/ine-introduction-to-web-application-security-testing/Screenshot 2026-11-05 115357.png"],
+    shortDescription: "Active web reconnaissance, crawler directive inspection, backup file leakage, HTTP response header analysis, REST API verb auditing, and SQLite injection.",
+    objective: "Perform structured web application security testing against SecureBlog v2.3.1-beta at target.ine.local, discover unlinked endpoints and backup credentials, audit HTTP methods, and exploit SQLite injection to capture all 5 flags.",
+    reconnaissance: "Queried /robots.txt discovering disallowed paths (/admin/, /secret-docs/, /api/internal/); retrieved hidden file /secret-docs/.flag1.txt (FLAG1); ran Gobuster fuzzing uncovering /backup/ directory.",
+    enumeration: "Inspected Apache directory listing on /backup/; downloaded app-config.bak containing plaintext administrator credentials (admin:s3cur3_p@ss!) and FLAG2; authenticated to /admin/dashboard.php.",
+    vulnerabilityIdentification: "Identified information disclosure in robots.txt and directory indexing (CWE-200 / CWE-548), sensitive credential exposure in backup files (CWE-522), custom response header flag leaks (CWE-200), unrestricted HTTP method processing on /api/data (CWE-650), and unsanitized SQLite queries in search.php (CWE-89).",
+    exploitationMethodology: "Intercepted authenticated admin sessions in Burp Suite Repeater to extract the custom X-Admin-Flag header (FLAG3); audited HTTP methods with OPTIONS on /api/data and dispatched a DELETE request via curl to extract FLAG4; injected boolean tautology payload (' OR '1'='1' -- ) in /admin/search.php to dump restricted database records and retrieve FLAG5.",
+    findings: "Captured all 5 challenge flags through systematic reconnaissance, configuration analysis, header inspection, API testing, and SQL injection.",
+    remediation: "Disable directory indexing globally (Options -Indexes), block public access to .bak files, purge debug headers, restrict accepted HTTP verbs, and implement parameterized prepared statements for database queries.",
+    keyTakeaways: [
+      "Always inspect robots.txt and hidden dotfiles for sensitive references",
+      "Backup files (.bak) left in web roots often leak credentials",
+      "Burp Suite Repeater is essential for discovering custom server response headers",
+      "Test non-standard HTTP methods like DELETE and PUT against API endpoints",
+      "Use parameterized prepared statements to eliminate SQL injection vulnerabilities",
+    ],
+  },
+  {
     id: "ewpt-web-fingerprinting-and-enumeration",
     title: "Web Fingerprinting & Enumeration CTF 1",
     category: "Web Application Penetration Testing",

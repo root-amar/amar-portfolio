@@ -32,6 +32,7 @@ const slugMap = {
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF1': 'ine-the-metasploit-framework-ctf-1',
   'INE/eJPT/Host & Network Penetration Testing/The Metasploit Framework CTF 2': 'ine-the-metasploit-framework-ctf-2',
   'INE/eJPT/Web Application Penetration Testing/Web Application Penetration Testing CTF 1': 'ine-web-application-penetration-testing-ctf-1',
+  'INE/eWPT/Web Application Pentesting Foundations/Introduction to Web Application Security Testing': 'ine-introduction-to-web-application-security-testing',
   'INE/eWPT/Web Application Penetration Testing/web Fingerprinting and Enumeration': 'ine-web-fingerprinting-and-enumeration',
 
   // Pentest Garage
@@ -68,7 +69,6 @@ for (const root of walkRoots) {
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
         if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'images' || ent.name === 'scripts') continue;
-        if (full.replace(/\\/g, '/').includes('eWPT/Web Application Pentesting Foundations')) continue;
         scan(full);
       } else if (ent.name.endsWith('.md')) {
         const rel = path.relative(root.dir, full).replace(/\\/g, '/');
@@ -79,6 +79,7 @@ for (const root of walkRoots) {
           'eJPT/Host & Network Penetration Testing/README.md',
           'eJPT/Web Application Penetration Testing/README.md',
           'eWPT/README.md',
+          'eWPT/Web Application Pentesting Foundations/README.md',
           'eWPT/Web Application Penetration Testing/README.md',
           'Linux Beginner/README.md',
           'Linux Intermediate/README.md'
@@ -130,6 +131,8 @@ for (const root of walkRoots) {
           category = 'Assessment Methodologies';
         } else if (walkDir.includes('Host & Network Penetration Testing')) {
           category = 'Host & Network Penetration Testing';
+        } else if (walkDir.includes('Web Application Pentesting Foundations')) {
+          category = 'Web Application Pentesting Foundations';
         } else if (walkDir.includes('Web Application Penetration Testing')) {
           category = 'Web Application Penetration Testing';
         } else if (walkDir.includes('Web Security')) {
@@ -173,7 +176,9 @@ for (const root of walkRoots) {
 
         // 7. Target IP / Host
         let targetIP = null;
-        const ipMatch = rawContent.match(/Target IP:\*\*\s*`?([^`<\n\r|]+)`?/i) || rawContent.match(/Target Container:\*\*\s*`?([^`<\n\r]+)`?/i);
+        const ipMatch = rawContent.match(/Target IP:\*\*\s*`?([^`<\n\r|]+)`?/i) ||
+                        rawContent.match(/Target Container:\*\*\s*`?([^`<\n\r]+)`?/i) ||
+                        rawContent.match(/Target Host:\*\*\s*`?([^`<\n\r|]+)`?/i);
         if (ipMatch) targetIP = ipMatch[1].trim();
 
         // 8. Flags / Points

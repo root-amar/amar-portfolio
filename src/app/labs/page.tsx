@@ -21,7 +21,7 @@ export default function LabsPage() {
           Lab & Challenge Tracker
         </h1>
         <p className="text-sm text-[#A3A3A3] max-w-2xl font-sans leading-relaxed">
-          A verifiable inventory of completed hands-on security laboratories across INE (eJPT v2), Pentest Garage, and TryHackMe. Filter by platform, category, or difficulty level.
+          A verifiable inventory of completed hands-on security laboratories across INE (eJPT v2 & eWPT), Pentest Garage, and TryHackMe. Filter by platform, category, or difficulty level.
         </p>
 
         {/* Quick Summary Pill Bar */}
@@ -31,7 +31,7 @@ export default function LabsPage() {
             <span>Total Completed Labs</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#34D399] font-semibold">51</span>
+            <span className="text-[#34D399] font-semibold">56</span>
             <span>Flags Captured</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">

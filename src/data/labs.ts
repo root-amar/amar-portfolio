@@ -125,6 +125,18 @@ export const allLabs: LabItem[] = [
 
   // --- INE eWPT Track ---
   {
+    id: "ine-ewpt-intro-sec-testing-ctf-1",
+    name: "Introduction to Web Application Security Testing CTF 1",
+    platform: "INE",
+    trackOrCategory: "Web Application Pentesting Foundations",
+    difficulty: "Easy",
+    status: "Completed",
+    flagsOrPoints: "5 / 5 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-introduction-to-web-application-security-testing",
+    techniques: ["Robots.txt Recon", "Gobuster Directory Fuzzing", "Backup File Leakage", "Burp Suite Header Analysis", "REST API DELETE Verb", "SQLite Injection"],
+  },
+  {
     id: "ine-ewpt-fingerprinting-ctf-1",
     name: "Web Fingerprinting & Enumeration CTF 1",
     platform: "INE",
