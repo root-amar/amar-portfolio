@@ -42,9 +42,9 @@ export const featuredProjects: Project[] = [
     description:
       "A practical web application security testing workspace documenting hands-on labs, vulnerability analysis, exploitation techniques and web penetration testing methodologies through the INE learning platform.",
     tags: ["eWPT", "OWASP Top 10", "Web Pentesting", "SQL Injection", "Burp Suite"],
-    coverImage: "/images/logos/ewpt-badge.png",
-    screenshot: "/images/logos/ewpt-badge.png",
-    logoImage: "/images/logos/ewpt-badge.png",
+    coverImage: "/image/eWPT Cybersecurity Shield Badge.png",
+    screenshot: "/image/eWPT Cybersecurity Shield Badge.png",
+    logoImage: "/image/eWPT Cybersecurity Shield Badge.png",
     imageBg: "bg-[#090909]",
     links: {
       primaryText: "View eWPT Project",

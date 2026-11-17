@@ -154,8 +154,8 @@ export default function EWPTProjectPage() {
             <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-6 flex items-center justify-center">
               <div className="relative aspect-square w-48 sm:w-56 overflow-hidden flex items-center justify-center">
                 <Image
-                  src="/images/logos/ewpt-badge.png"
-                  alt="eLearnSecurity Web Application Penetration Tester Certification Badge"
+                  src="/image/eWPT Cybersecurity Shield Badge.png"
+                  alt="eWPT Cybersecurity Shield Badge"
                   fill
                   sizes="(max-width: 768px) 192px, 224px"
                   className="object-contain"
@@ -164,7 +164,7 @@ export default function EWPTProjectPage() {
               </div>
             </div>
             <p className="text-[11px] font-mono text-[#737373] text-center">
-              eLearnSecurity Web Application Penetration Tester (eWPT)
+              eWPT — Web Application Penetration Testing
             </p>
           </div>
         </div>
