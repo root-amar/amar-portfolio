@@ -111,6 +111,18 @@ export const allLabs: LabItem[] = [
     techniques: ["RSYNC Daemon Enumeration", "Roxy-WI RCE (CVE-2022-31137)", "Meterpreter Shell", "Cron Task Forensics"],
   },
   {
+    id: "ine-network-based-attacks-ctf-1",
+    name: "Network Based Attacks CTF 1",
+    platform: "INE",
+    trackOrCategory: "Host & Network Penetration Testing",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "6 / 6 Flags",
+    date: "2026-11",
+    writeupSlug: "ine-network-based-attacks-ctf-1",
+    techniques: ["Source Port Filter Bypass (Ncat -p 53)", "SNMP Brute-Force & MIB Walk", "SMB Anonymous & Authenticated", "Hydra Password Cracking", "SSH SOCKS Pivoting", "Proxychains Smbclient"],
+  },
+  {
     id: "ine-web-app-ctf-1",
     name: "Web Application Penetration Testing CTF 1",
     platform: "INE",

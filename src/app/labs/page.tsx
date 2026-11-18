@@ -31,7 +31,7 @@ export default function LabsPage() {
             <span>Total Completed Labs</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#34D399] font-semibold">56</span>
+            <span className="text-[#34D399] font-semibold">62</span>
             <span>Flags Captured</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
