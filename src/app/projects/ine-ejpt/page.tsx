@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "INE – eJPT v2 Labs — Junior Penetration Tester Track — Amar P.",
   description:
-    "Comprehensive hands-on penetration testing workspace documenting 13 completed labs and 56 captured flags across the INE eJPT v2 certification path.",
+    "Comprehensive hands-on penetration testing workspace documenting 14 completed labs and 60 captured flags across the INE eJPT v2 certification path.",
 };
 
 function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
@@ -56,9 +56,9 @@ const ejptDomains = [
   },
   {
     title: "Host & Network Penetration Testing",
-    count: "8 Labs (35 Flags)",
+    count: "9 Labs (39 Flags)",
     description:
-      "System exploitation, vulnerability research, Metasploit automation, RSYNC daemon auditing, WebDAV abuse, Shellshock (CVE-2014-6271), network pivoting with SSH SOCKS and Proxychains, Windows privilege escalation via PrintSpoofer, and Linux world-writable /etc/shadow privilege escalation.",
+      "System exploitation, vulnerability research, Metasploit automation, RSYNC daemon auditing, WebDAV abuse, Shellshock (CVE-2014-6271), network pivoting with SSH SOCKS and Proxychains, Windows privilege escalation via PrintSpoofer, Linux world-writable /etc/shadow privilege escalation, and FTP IIS ASPX webshell execution.",
   },
   {
     title: "Web Application Penetration Testing",
@@ -110,7 +110,7 @@ export default function EJPTProjectPage() {
         </div>
 
         <p className="text-sm sm:text-base text-[#A3A3A3] max-w-3xl font-sans leading-relaxed">
-          A hands-on, practical penetration testing workspace documenting full root-cause analysis, exploitation methodologies, flag recovery, and MITRE ATT&amp;CK mappings across all 13 official INE CTF laboratories.
+          A hands-on, practical penetration testing workspace documenting full root-cause analysis, exploitation methodologies, flag recovery, and MITRE ATT&amp;CK mappings across all 14 official INE CTF laboratories.
         </p>
 
         {/* Action Bar */}
@@ -167,7 +167,7 @@ export default function EJPTProjectPage() {
               The **eLearnSecurity Junior Penetration Tester (eJPT v2)** path is an industry-recognized offensive certification emphasizing realistic penetration testing procedures. Rather than multiple-choice theory, the curriculum demands practical competency in active scanning, host exploitation, network pivoting, vulnerability identification, and structured reporting.
             </p>
             <p>
-              This workspace holds my complete, reproducible records of all 13 official INE CTF laboratories. Every lab entry includes verified commands, tool output logs, privilege escalation vectors, defensive remediations, and all 56 captured flags.
+              This workspace holds my complete, reproducible records of all 14 official INE CTF laboratories. Every lab entry includes verified commands, tool output logs, privilege escalation vectors, defensive remediations, and all 60 captured flags.
             </p>
             <p>
               Alongside the completed eJPT track, I am actively expanding into the **INE – eWPT** (Web Application Penetration Tester) syllabus, applying these foundational principles to complex web architectures and API ecosystems.
@@ -205,7 +205,7 @@ export default function EJPTProjectPage() {
             Lab Progress
           </h2>
           <p className="text-xs text-[#737373] font-mono">
-            Metrics reflect verified completions across the 13 eJPT laboratories and 56 flags.
+            Metrics reflect verified completions across the 14 eJPT laboratories and 60 flags.
           </p>
         </div>
 
@@ -224,7 +224,7 @@ export default function EJPTProjectPage() {
 
           <div className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-1">
             <span className="text-[10px] text-[#737373] uppercase block">Flags Captured</span>
-            <span className="text-2xl font-bold text-[#34D399]">56 / 56</span>
+            <span className="text-2xl font-bold text-[#34D399]">60 / 60</span>
             <span className="text-[10px] text-[#737373] block">Flag Proof Validated</span>
           </div>
 
