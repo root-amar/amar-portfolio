@@ -80,6 +80,31 @@ export const featuredProjects: Project[] = [
     },
   },
   {
+    id: "tryhackme-attacktivedirectory",
+    title: "TryHackMe — Attacktive Directory",
+    subtitle: "Active Directory Kerberos & DCSync Exploitation",
+    platform: "TryHackMe",
+    stats: [
+      { label: "Machine Difficulty", value: "Medium" },
+      { label: "Flags Captured", value: "3 / 3 (100%)" },
+      { label: "Target OS", value: "Windows Server" },
+    ],
+    description:
+      "End-to-end Windows Active Directory compromise: Kerberos pre-authentication enumeration, AS-REP roasting, SMB share credential recovery, DRSUAPI NTDS.dit DCSync dump, and Pass-the-Hash Evil-WinRM access.",
+    tags: ["TryHackMe", "Active Directory", "Kerbrute", "AS-REP Roasting", "DCSync", "Evil-WinRM"],
+    coverImage: "/image/tryhackme.png",
+    screenshot: "/image/tryhackme.png",
+    logoImage: "/images/logos/tryhackme-logo.png",
+    imageBg: "bg-white",
+    links: {
+      primaryText: "Read Full Walkthrough",
+      primaryHref: "/writeups/attacktivedirectory",
+      secondaryText: "Machine Tracker",
+      secondaryHref: "/labs?platform=TryHackMe",
+      repoHref: "https://github.com/root-amar/tryhackme-walkthroughs",
+    },
+  },
+  {
     id: "tryhackme-cyborg",
     title: "TryHackMe — Cyborg",
     subtitle: "Forensic Extraction & Sudo Injection PrivEsc",

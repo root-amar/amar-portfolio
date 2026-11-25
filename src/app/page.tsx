@@ -8,8 +8,10 @@ import { knowledgeItems } from "@/data/knowledge";
 import { ArrowRight } from "lucide-react";
 
 export default function HomePage() {
-  // Select top recent write-ups across all platforms for the editorial list
-  const recentWriteups = walkthroughsData.slice(0, 5);
+  // Select top recent write-ups across all platforms for the editorial list (sorted newest first)
+  const recentWriteups = [...walkthroughsData]
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+    .slice(0, 5);
 
   return (
     <div className="space-y-20 sm:space-y-24 pb-24">

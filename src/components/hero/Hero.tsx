@@ -64,7 +64,7 @@ export function Hero() {
             <div>
               <span className="text-[#F5F5F5] font-medium">TryHackMe</span>
               <span className="text-[#525252] mx-2">·</span>
-              <span>Cyborg Root Compromise</span>
+              <span>2 Rooms Solved (5 / 5 Flags)</span>
             </div>
           </div>
         </div>

@@ -364,6 +364,25 @@ export const allLabs: LabItem[] = [
 
   // --- TryHackMe ---
   {
+    id: "thm-attacktive-directory",
+    name: "Attacktive Directory",
+    platform: "TryHackMe",
+    trackOrCategory: "Active Directory",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "3 / 3 Flags",
+    date: "2026-11",
+    writeupSlug: "attacktivedirectory",
+    techniques: [
+      "Kerbrute User Enumeration",
+      "AS-REP Roasting (GetNPUsers.py)",
+      "John the Ripper Hash Cracking",
+      "SMB Backup Share Enumeration",
+      "DCSync NTDS.dit Dump (secretsdump.py)",
+      "Evil-WinRM Pass-the-Hash",
+    ],
+  },
+  {
     id: "thm-cyborg",
     name: "Cyborg",
     platform: "TryHackMe",

@@ -102,15 +102,15 @@ export const knowledgeItems: KnowledgeItem[] = [
     domain: "Active Directory",
     title: "Enterprise Identity, Kerberos Authentication & Domain Attacks",
     summary:
-      "Conceptual overview of Active Directory architecture, Kerberos ticket lifecycle, BloodHound graph analysis, and enterprise lateral movement.",
-    tags: ["Active Directory", "Kerberos", "BloodHound", "LDAP"],
-    keyTools: ["bloodhound", "impacket", "mimikatz", "crackmapexec"],
-    status: "Research In Progress",
+      "Active Directory architecture, Kerberos authentication flow, AS-REP Roasting, DCSync replication abuse, and Pass-the-Hash lateral movement.",
+    tags: ["Active Directory", "Kerberos", "BloodHound", "LDAP", "AS-REP Roasting", "DCSync"],
+    keyTools: ["kerbrute", "impacket", "john-the-ripper", "evil-winrm", "smbclient"],
+    status: "Demonstrated in Labs",
     content: [
-      "Research Topic: Kerberos authentication flow (AS-REQ, AS-REP, TGS-REQ, TGS-REP) and ticket forgery mechanisms.",
-      "Research Topic: AS-REP Roasting and Kerberoasting against service accounts with elevated SPNs.",
-      "Research Topic: BloodHound pathfinding: Enumerating ACLs, Object-Owner relationships, and GenericAll delegation.",
-      "Research Topic: Active Directory Certificate Services (AD CS) misconfigurations and ESC1-ESC8 attack paths.",
+      "Demonstrated Attack: Kerberos pre-authentication enumeration (Kerbrute userenum) and AS-REP Roasting against unconstrained service accounts (Impacket GetNPUsers).",
+      "Demonstrated Attack: Extracting base64-encoded backup administrator credentials from SMB network shares and performing DRSUAPI DCSync password hash extraction from NTDS.DIT.",
+      "Demonstrated Attack: Pass-the-Hash authentication via Evil-WinRM to execute administrative commands and recover root domain flags.",
+      "Defensive Hardening: Enforcing Kerberos pre-authentication (DONT_REQ_PREAUTH audit), restricting DS-Replication rights, and disabling legacy NTLM protocols.",
     ],
   },
   {

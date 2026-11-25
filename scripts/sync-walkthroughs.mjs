@@ -18,6 +18,7 @@ if (!fs.existsSync(targetImagesDir)) fs.mkdirSync(targetImagesDir, { recursive: 
 const slugMap = {
   // Existing established slugs
   'tryhackme/cyborg': 'cyborg',
+  'tryhackme/attacktivedirectory': 'attacktivedirectory',
   'pentest_garage/Linux Intermediate/Scheduled Task PrivEsc': 'level-26-scheduled-task-privesc',
   'pentest_garage/Linux Beginner/Multi-layer Decompression': 'level-16-multi-layer-decompression',
   'INE/eJPT/Host & Network Penetration Testing/Exploitation CTF 1': 'ejpt-exploitation-ctf-1',
