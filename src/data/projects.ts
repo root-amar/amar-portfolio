@@ -1,6 +1,6 @@
 import { Project } from "@/types";
 import { getEWPTStats } from "./projects/ine-ewpt";
-import { getTryHackMeProjectCards } from "./tryhackme";
+import { getTryHackMeProject } from "./tryhackme";
 
 const ewptStats = getEWPTStats();
 
@@ -81,6 +81,6 @@ export const featuredProjects: Project[] = [
     },
   },
 
-  // Centralized, dynamically derived TryHackMe Room Projects
-  ...getTryHackMeProjectCards(),
+  // Centralized, unified TryHackMe Parent Project (Groups all rooms)
+  getTryHackMeProject(),
 ];

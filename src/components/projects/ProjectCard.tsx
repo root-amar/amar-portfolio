@@ -99,6 +99,30 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
             ))}
           </div>
 
+          {/* Grouped Rooms Preview */}
+          {project.rooms && project.rooms.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-[#1f1f1f]">
+              <span className="text-[10px] font-mono text-[#737373] uppercase tracking-wider block">
+                Completed Rooms ({project.rooms.length})
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {project.rooms.map((room) => (
+                  <Link
+                    key={room.id}
+                    href={`/writeups/${room.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded bg-[#171717] border border-[#262626] px-2.5 py-1 text-xs font-mono text-[#F5F5F5] hover:border-[#34D399]/40 hover:text-[#34D399] transition-colors"
+                  >
+                    <span>{room.title}</span>
+                    <span className="text-[#525252]">·</span>
+                    <span className="text-[#34D399] text-[11px]">{room.difficulty}</span>
+                    <span className="text-[#525252]">·</span>
+                    <span className="text-[#A3A3A3] text-[11px]">{room.flags}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Action Links: Relevant Write-up / Labs + Source Repository */}
           <div className="pt-3 flex flex-wrap items-center gap-4 font-mono text-xs">
             <Link

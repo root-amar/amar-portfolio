@@ -1,3 +1,11 @@
+export interface ProjectRoomPreview {
+  id: string;
+  title: string;
+  difficulty: string;
+  flags: string;
+  slug: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -13,6 +21,7 @@ export interface Project {
   screenshot?: string;
   logoImage?: string;
   imageBg?: string;
+  rooms?: ProjectRoomPreview[];
   links: {
     primaryText: string;
     primaryHref: string;

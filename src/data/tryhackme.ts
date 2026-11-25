@@ -110,6 +110,46 @@ export function getTryHackMeLabItems(): LabItem[] {
 }
 
 /**
+ * Generates the unified, single TryHackMe parent project card for the homepage.
+ * Groups all completed TryHackMe rooms under one parent section.
+ */
+export function getTryHackMeProject(): Project {
+  const stats = getTryHackMeStats();
+  return {
+    id: "tryhackme",
+    title: "TryHackMe — CTF & Practice Rooms",
+    subtitle: "Active Directory, Network Exploitation & System Privilege Escalation",
+    platform: "TryHackMe" as const,
+    stats: [
+      { label: "Completed Rooms", value: `${stats.completedRooms} / ${stats.totalRooms} (100%)` },
+      { label: "Flags Captured", value: `${stats.totalFlags} / ${stats.totalFlags}` },
+      { label: "Target OS", value: "Windows & Linux" },
+    ],
+    description:
+      "A practical offensive security workspace documenting hands-on machine compromises, vulnerability analyses, and privilege escalation methodologies across TryHackMe labs.",
+    tags: ["TryHackMe", "Active Directory", "Kerberos", "Linux PrivEsc", "Borg Forensics", "Sudo GTFOBins"],
+    coverImage: "/image/tryhackme.png",
+    screenshot: "/image/tryhackme.png",
+    logoImage: "/images/logos/tryhackme-logo.png",
+    imageBg: "bg-white",
+    rooms: tryhackmeRooms.map((r) => ({
+      id: r.id,
+      title: r.title,
+      difficulty: r.difficulty,
+      flags: r.flagsCaptured,
+      slug: r.walkthroughSlug,
+    })),
+    links: {
+      primaryText: "View TryHackMe Project",
+      primaryHref: "/projects/tryhackme",
+      secondaryText: "Filter All Labs",
+      secondaryHref: "/labs?platform=TryHackMe",
+      repoHref: "https://github.com/root-amar/tryhackme-walkthroughs",
+    },
+  };
+}
+
+/**
  * Transforms centralized TryHackMe rooms into Project cards for homepage showcase.
  */
 export function getTryHackMeProjectCards(): Project[] {
