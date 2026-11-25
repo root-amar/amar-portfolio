@@ -1,5 +1,6 @@
 import { Project } from "@/types";
 import { getEWPTStats } from "./projects/ine-ewpt";
+import { getTryHackMeProjectCards } from "./tryhackme";
 
 const ewptStats = getEWPTStats();
 
@@ -79,54 +80,7 @@ export const featuredProjects: Project[] = [
       repoHref: "https://github.com/root-amar/pentest-garage-walkthroughs",
     },
   },
-  {
-    id: "tryhackme-attacktivedirectory",
-    title: "TryHackMe — Attacktive Directory",
-    subtitle: "Active Directory Kerberos & DCSync Exploitation",
-    platform: "TryHackMe",
-    stats: [
-      { label: "Machine Difficulty", value: "Medium" },
-      { label: "Flags Captured", value: "3 / 3 (100%)" },
-      { label: "Target OS", value: "Windows Server" },
-    ],
-    description:
-      "End-to-end Windows Active Directory compromise: Kerberos pre-authentication enumeration, AS-REP roasting, SMB share credential recovery, DRSUAPI NTDS.dit DCSync dump, and Pass-the-Hash Evil-WinRM access.",
-    tags: ["TryHackMe", "Active Directory", "Kerbrute", "AS-REP Roasting", "DCSync", "Evil-WinRM"],
-    coverImage: "/image/tryhackme.png",
-    screenshot: "/image/tryhackme.png",
-    logoImage: "/images/logos/tryhackme-logo.png",
-    imageBg: "bg-white",
-    links: {
-      primaryText: "Read Full Walkthrough",
-      primaryHref: "/writeups/attacktivedirectory",
-      secondaryText: "Machine Tracker",
-      secondaryHref: "/labs?platform=TryHackMe",
-      repoHref: "https://github.com/root-amar/tryhackme-walkthroughs",
-    },
-  },
-  {
-    id: "tryhackme-cyborg",
-    title: "TryHackMe — Cyborg",
-    subtitle: "Forensic Extraction & Sudo Injection PrivEsc",
-    platform: "TryHackMe",
-    stats: [
-      { label: "Machine Difficulty", value: "Medium" },
-      { label: "Flags Captured", value: "2 / 2 (100%)" },
-      { label: "Target OS", value: "Linux" },
-    ],
-    description:
-      "Full compromise narrative starting with Apache directory indexing, Squid password cracking, encrypted Borg backup recovery, and sudo command substitution privilege escalation.",
-    tags: ["TryHackMe", "Borg Backup", "Sudo GTFOBins", "John the Ripper", "Linux"],
-    coverImage: "/image/tryhackme.png",
-    screenshot: "/image/tryhackme.png",
-    logoImage: "/images/logos/tryhackme-logo.png",
-    imageBg: "bg-white",
-    links: {
-      primaryText: "Read Full Walkthrough",
-      primaryHref: "/writeups/cyborg",
-      secondaryText: "Machine Tracker",
-      secondaryHref: "/labs?platform=TryHackMe",
-      repoHref: "https://github.com/root-amar/tryhackme-walkthroughs",
-    },
-  },
+
+  // Centralized, dynamically derived TryHackMe Room Projects
+  ...getTryHackMeProjectCards(),
 ];

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Compass, FileText } from "lucide-react";
+import { getTryHackMeStats } from "@/data/tryhackme";
 
 export function Hero() {
+  const thmStats = getTryHackMeStats();
+
   return (
     <section className="relative pt-20 pb-16 md:pt-28 md:pb-24 border-b border-[#262626]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -64,7 +67,7 @@ export function Hero() {
             <div>
               <span className="text-[#F5F5F5] font-medium">TryHackMe</span>
               <span className="text-[#525252] mx-2">·</span>
-              <span>2 Rooms Solved (5 / 5 Flags)</span>
+              <span>{thmStats.completedRooms} Rooms Solved ({thmStats.totalFlags} / {thmStats.totalFlags} Flags)</span>
             </div>
           </div>
         </div>

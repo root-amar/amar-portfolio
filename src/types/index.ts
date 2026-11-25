@@ -19,7 +19,29 @@ export interface Project {
     secondaryText?: string;
     secondaryHref?: string;
     repoHref?: string;
+    roomHref?: string;
   };
+}
+
+export interface TryHackMeRoom {
+  id: string;
+  title: string;
+  subtitle: string;
+  platform: "TryHackMe";
+  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
+  targetOS: string;
+  shortDescription: string;
+  tags: string[];
+  techniques: string[];
+  status: "Completed" | "In Progress";
+  flagsCaptured: string;
+  flagsCount: number;
+  date: string;
+  walkthroughSlug: string;
+  githubUrl: string;
+  roomUrl: string;
+  image: string;
+  logoImage?: string;
 }
 
 export interface LabItem {
@@ -27,7 +49,7 @@ export interface LabItem {
   name: string;
   platform: "INE" | "Pentest Garage" | "TryHackMe";
   trackOrCategory: string;
-  difficulty: "Easy" | "Medium" | "Hard";
+  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
   status: "Completed" | "In Progress";
   flagsOrPoints: string;
   date: string;
@@ -43,7 +65,7 @@ export interface KnowledgeItem {
   tags: string[];
   keyTools: string[];
   content: string[];
-  status: "Published Starter" | "Research In Progress";
+  status: "Published Starter" | "Research In Progress" | "Demonstrated in Labs";
 }
 
 export interface WriteupSection {

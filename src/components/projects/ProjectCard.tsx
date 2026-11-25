@@ -127,7 +127,19 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 className="inline-flex items-center gap-1.5 text-[#737373] hover:text-[#F5F5F5] transition-colors"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
-                <span>Source Repository</span>
+                <span>{project.platform === "TryHackMe" ? "GitHub Walkthrough" : "Source Repository"}</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            )}
+
+            {project.links.roomHref && (
+              <a
+                href={project.links.roomHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#34D399] transition-colors"
+              >
+                <span>TryHackMe Room</span>
                 <ArrowUpRight className="h-3 w-3" />
               </a>
             )}

@@ -1,4 +1,5 @@
 import { LabItem } from "@/types";
+import { getTryHackMeLabItems } from "./tryhackme";
 
 export const allLabs: LabItem[] = [
   // --- INE eJPT Track ---
@@ -362,37 +363,7 @@ export const allLabs: LabItem[] = [
     techniques: ["Terminal Reconnaissance", "Dotfile Inspection (ls -a)", "Linux Path Traversal"],
   },
 
-  // --- TryHackMe ---
-  {
-    id: "thm-attacktive-directory",
-    name: "Attacktive Directory",
-    platform: "TryHackMe",
-    trackOrCategory: "Active Directory",
-    difficulty: "Medium",
-    status: "Completed",
-    flagsOrPoints: "3 / 3 Flags",
-    date: "2026-11",
-    writeupSlug: "attacktivedirectory",
-    techniques: [
-      "Kerbrute User Enumeration",
-      "AS-REP Roasting (GetNPUsers.py)",
-      "John the Ripper Hash Cracking",
-      "SMB Backup Share Enumeration",
-      "DCSync NTDS.dit Dump (secretsdump.py)",
-      "Evil-WinRM Pass-the-Hash",
-    ],
-  },
-  {
-    id: "thm-cyborg",
-    name: "Cyborg",
-    platform: "TryHackMe",
-    trackOrCategory: "Machine Exploitation",
-    difficulty: "Medium",
-    status: "Completed",
-    flagsOrPoints: "2 / 2 Flags",
-    date: "2026-10",
-    writeupSlug: "cyborg",
-    techniques: ["Apache Directory Indexing", "Squid Proxy md5crypt Cracking", "Borg Backup Extraction", "Sudo Script Injection"],
-  },
+  // --- TryHackMe (Centralized Inventory) ---
+  ...getTryHackMeLabItems(),
 ];
 
