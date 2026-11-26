@@ -209,3 +209,37 @@ export interface EvidenceItem {
   rawContent?: string;
 }
 
+export type ActivityType =
+  | "lab_completed"
+  | "challenge_completed"
+  | "walkthrough_published"
+  | "research_published"
+  | "evidence_added"
+  | "track_updated";
+
+export type ActivityPlatform =
+  | "INE"
+  | "TryHackMe"
+  | "Pentest Garage"
+  | "Independent Research";
+
+export interface LabActivity {
+  id: string;
+  title: string;
+  description: string;
+  platform: ActivityPlatform;
+  type: ActivityType;
+  date: string | null;
+  displayDate: string;
+  projectUrl: string;
+  actionUrl?: string;
+  actionLabel?: string;
+  metadata?: {
+    difficulty?: string;
+    flagsOrPoints?: string;
+    artifactsCount?: number;
+    category?: string;
+  };
+}
+
+

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/hero/Hero";
+import { RecentlyInTheLab } from "@/components/home/RecentlyInTheLab";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { featuredProjects } from "@/data/projects";
 import { allLabs } from "@/data/labs";
@@ -21,7 +22,10 @@ export default function HomePage() {
       {/* 1. Hero Section */}
       <Hero />
 
-      {/* 2. Featured Research Section (Editorial Research Archive) */}
+      {/* 2. Recently in the Lab (Live Operational Activity Feed) */}
+      <RecentlyInTheLab limit={6} />
+
+      {/* 3. Featured Research Section (Editorial Research Archive) */}
       <section id="projects" className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#262626] pb-4">
           <div className="space-y-1">
