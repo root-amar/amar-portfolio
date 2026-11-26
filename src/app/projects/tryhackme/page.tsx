@@ -163,13 +163,13 @@ export default function TryHackMeProjectPage() {
 
           {/* Authentic Logo Container */}
           <div className="lg:col-span-5 space-y-2">
-            <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-6 flex items-center justify-center">
-              <div className="relative aspect-square w-48 sm:w-56 overflow-hidden flex items-center justify-center">
+            <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-4 sm:p-6 flex items-center justify-center">
+              <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
                 <Image
-                  src="/image/tryhackme.png"
+                  src="/image/tryhackme-logo.png"
                   alt="TryHackMe Logo"
                   fill
-                  sizes="(max-width: 768px) 192px, 224px"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
                   className="object-contain"
                   priority
                 />

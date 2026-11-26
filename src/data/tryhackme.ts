@@ -9,7 +9,7 @@ export const tryhackmeProjectMeta = {
   description:
     "Hands-on machine exploitation, vulnerability assessments, and privilege escalation methodologies developed across TryHackMe security labs and practice machines.",
   repoUrl: "https://github.com/root-amar/tryhackme-walkthroughs",
-  coverImage: "/image/tryhackme.png",
+  coverImage: "/image/tryhackme-logo.png",
 };
 
 /**
@@ -43,8 +43,8 @@ export const tryhackmeRooms: TryHackMeRoom[] = [
     walkthroughSlug: "attacktivedirectory",
     githubUrl: "https://github.com/root-amar/tryhackme-walkthroughs/tree/main/attacktivedirectory",
     roomUrl: "https://tryhackme.com/room/attacktivedirectory",
-    image: "/image/tryhackme.png",
-    logoImage: "/images/logos/tryhackme-logo.png",
+    image: "/image/tryhackme-logo.png",
+    logoImage: "/image/tryhackme-logo.png",
   },
   {
     id: "cyborg",
@@ -69,8 +69,8 @@ export const tryhackmeRooms: TryHackMeRoom[] = [
     walkthroughSlug: "cyborg",
     githubUrl: "https://github.com/root-amar/tryhackme-walkthroughs/tree/main/cyborg",
     roomUrl: "https://tryhackme.com/room/cyborg",
-    image: "/image/tryhackme.png",
-    logoImage: "/images/logos/tryhackme-logo.png",
+    image: "/image/tryhackme-logo.png",
+    logoImage: "/image/tryhackme-logo.png",
   },
 ];
 
@@ -128,10 +128,10 @@ export function getTryHackMeProject(): Project {
     description:
       "A practical offensive security workspace documenting hands-on machine compromises, vulnerability analyses, and privilege escalation methodologies across TryHackMe labs.",
     tags: ["TryHackMe", "Active Directory", "Kerberos", "Linux PrivEsc", "Borg Forensics", "Sudo GTFOBins"],
-    coverImage: "/image/tryhackme.png",
-    screenshot: "/image/tryhackme.png",
-    logoImage: "/images/logos/tryhackme-logo.png",
-    imageBg: "bg-white",
+    coverImage: "/image/tryhackme-logo.png",
+    screenshot: "/image/tryhackme-logo.png",
+    logoImage: "/image/tryhackme-logo.png",
+    imageBg: "bg-[#090909]",
     rooms: tryhackmeRooms.map((r) => ({
       id: r.id,
       title: r.title,
@@ -167,8 +167,8 @@ export function getTryHackMeProjectCards(): Project[] {
     tags: room.tags,
     coverImage: room.image,
     screenshot: room.image,
-    logoImage: room.logoImage || "/images/logos/tryhackme-logo.png",
-    imageBg: "bg-white",
+    logoImage: room.logoImage || "/image/tryhackme-logo.png",
+    imageBg: "bg-[#090909]",
     links: {
       primaryText: "Read Full Walkthrough",
       primaryHref: `/writeups/${room.walkthroughSlug}`,
