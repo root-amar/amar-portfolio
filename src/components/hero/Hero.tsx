@@ -57,7 +57,7 @@ export function Hero() {
             <div>
               <span className="text-[#F5F5F5] font-medium">INE eJPT v2 Track</span>
               <span className="text-[#525252] mx-2">·</span>
-              <span>10 Labs Documented (100% Solved)</span>
+              <span>15 Labs Documented (100% Solved)</span>
             </div>
             <div>
               <span className="text-[#F5F5F5] font-medium">Pentest Garage</span>

@@ -23,6 +23,7 @@ const slugMap = {
   'pentest_garage/Linux Beginner/Multi-layer Decompression': 'level-16-multi-layer-decompression',
   'INE/eJPT/Host & Network Penetration Testing/Exploitation CTF 1': 'ejpt-exploitation-ctf-1',
   'INE/eJPT/Host & Network Penetration Testing/Exploitation CTF 2': 'ine-exploitation-ctf-2',
+  'INE/eJPT/Host & Network Penetration Testing/Exploitation CTF 3': 'ine-exploitation-ctf-3',
 
   // INE Labs
   'INE/eJPT/Assessment Methodologies/Information Gathering CTF 1': 'ine-information-gathering-ctf-1',
