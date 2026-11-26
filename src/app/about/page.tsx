@@ -106,15 +106,15 @@ export default function AboutPage() {
 
   const education = [
     {
-      institution: "TKM College of Engineering, Kollam",
-      qualification: "B.Tech Computer Science and Engineering",
-      period: "2022–2026",
+      institution: "Kristu Jayanti Deemed to be University, Bangalore",
+      qualification: "BSc Computer Science with Electronics",
+      period: "2023–2026",
       status: "Undergraduate Program",
     },
     {
       institution: "Kendriya Vidyalaya, Kanhangad",
       qualification: "Higher Secondary Education",
-      period: "2020–2022",
+      period: "2021–2023",
       status: "Higher Secondary",
     },
   ];
