@@ -11,15 +11,15 @@ import {
   getRecentlyUpdatedECPPTRooms,
 } from "@/data/projects/ine-ecppt";
 import { ECPPTModuleBrowser } from "@/components/ecppt/ECPPTModuleBrowser";
+import { ProjectRelatedContent } from "@/components/projects/ProjectRelatedContent";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   Clock,
   ExternalLink,
-  FileText,
   Layers,
+  Shield,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -53,6 +53,45 @@ export default function ECPPTProjectPage() {
       ecpptRooms.flatMap((r) => r.relatedWriteups).map((item) => [item.href, item])
     ).values()
   ).slice(0, 6);
+
+  const ecpptRelatedLinks = [
+    {
+      title: "Linux & Windows Privilege Escalation Playbook",
+      category: "Methodology",
+      href: "/knowledge",
+      type: "knowledge" as const,
+    },
+    {
+      title: "Attacktive Directory: Kerberos Roasting & AD Compromise",
+      category: "Active Directory",
+      href: "/writeups/tryhackme-attacktive-directory",
+      type: "writeup" as const,
+    },
+    {
+      title: "Cyborg: Hash Cracking & SUID Privilege Escalation",
+      category: "Privilege Escalation",
+      href: "/writeups/tryhackme-cyborg",
+      type: "writeup" as const,
+    },
+    {
+      title: "Cybersecurity Evidence Vault (392 Verified Artifacts)",
+      category: "Evidence Vault",
+      href: "/evidence",
+      type: "research" as const,
+    },
+    {
+      title: "Security Research Journal & Technical Findings",
+      category: "Independent Research",
+      href: "/research",
+      type: "research" as const,
+    },
+    {
+      title: "eJPT v2 Track & Network Pivoting Skill Check Labs",
+      category: "Network Pentesting",
+      href: "/projects/ine-ejpt",
+      type: "writeup" as const,
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-16">
@@ -125,6 +164,13 @@ export default function ECPPTProjectPage() {
                 <span>INE Repository</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
+              <Link
+                href="/evidence"
+                className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-3.5 py-2 text-[#A3A3A3] hover:border-[#EF4444]/40 hover:text-[#F87171] transition-colors"
+              >
+                <Shield className="h-3.5 w-3.5 text-[#F87171]" />
+                <span>Evidence Vault</span>
+              </Link>
               <Link
                 href="/projects/ine-ejpt"
                 className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-3.5 py-2 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
@@ -309,82 +355,40 @@ export default function ECPPTProjectPage() {
       </section>
 
       {/* 5. Connected Notes & Relevant Write-ups */}
-      <section id="references" className="space-y-6">
-        <div className="space-y-1 border-b border-[#262626] pb-3">
-          <span className="text-xs font-mono text-[#F87171] uppercase tracking-wider">
-            Cross-Referenced Material
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-            Connected Notes &amp; Write-ups
-          </h2>
-          <p className="text-xs text-[#737373] font-mono">
-            Direct links to foundational methodology notes and completed walkthroughs supporting these modules.
-          </p>
-        </div>
+      <ProjectRelatedContent
+        title="Connected Research, Playbooks & Write-ups"
+        links={ecpptRelatedLinks}
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Link
-            href="/knowledge"
-            className="rounded-lg border border-[#262626] bg-[#121212]/60 p-5 space-y-2 hover:border-[#EF4444]/40 transition-colors group"
-          >
-            <div className="flex items-center justify-between font-mono text-xs text-[#F87171]">
-              <span className="inline-flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>Knowledge Base</span>
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </div>
-            <h3 className="text-base font-semibold text-[#F5F5F5]">
-              Privilege Escalation, Active Directory &amp; Protocol Notes
-            </h3>
-            <p className="text-xs text-[#A3A3A3] font-sans leading-relaxed">
-              Reference playbooks covering SUID/SGID auditing, sudo misconfigurations, cron jobs, Linux capabilities, PATH hijacking, and Kerberos attacks.
-            </p>
-          </Link>
-
-          <Link
-            href="/writeups"
-            className="rounded-lg border border-[#262626] bg-[#121212]/60 p-5 space-y-2 hover:border-[#EF4444]/40 transition-colors group"
-          >
-            <div className="flex items-center justify-between font-mono text-xs text-[#F87171]">
-              <span className="inline-flex items-center gap-1.5">
-                <FileText className="h-3.5 w-3.5" />
-                <span>Write-up Archive</span>
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </div>
-            <h3 className="text-base font-semibold text-[#F5F5F5]">
-              Completed Walkthroughs Across INE, TryHackMe &amp; Pentest Garage
-            </h3>
-            <p className="text-xs text-[#A3A3A3] font-sans leading-relaxed">
-              Browse existing documented compromises aligned with eCPPT topics, including pivoting, Active Directory, and privilege escalation.
-            </p>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {uniqueWriteupRefs.map((ref) => (
-            <Link
-              key={ref.href}
-              href={ref.href}
-              className="rounded border border-[#262626] bg-[#0c0c0c] p-4 space-y-1.5 hover:border-[#EF4444]/40 transition-colors"
-            >
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#737373]">
-                <span>Related Write-up</span>
-                <ArrowRight className="h-3 w-3 text-[#F87171]" />
-              </div>
-              <h4 className="text-xs font-mono font-semibold text-[#F5F5F5]">
-                {ref.label}
-              </h4>
-              {ref.note && (
-                <p className="text-[11px] font-sans text-[#A3A3A3] line-clamp-2">
-                  {ref.note}
-                </p>
-              )}
-            </Link>
-          ))}
-        </div>
-      </section>
+      {uniqueWriteupRefs.length > 0 && (
+        <section className="space-y-4">
+          <h3 className="text-sm font-mono uppercase tracking-wider text-[#A3A3A3]">
+            Directly Referenced Module Walkthroughs
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {uniqueWriteupRefs.map((ref) => (
+              <Link
+                key={ref.href}
+                href={ref.href}
+                className="rounded border border-[#262626] bg-[#0c0c0c] p-4 space-y-1.5 hover:border-[#EF4444]/40 transition-colors"
+              >
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#737373]">
+                  <span>Related Walkthrough</span>
+                  <ArrowRight className="h-3 w-3 text-[#F87171]" />
+                </div>
+                <h4 className="text-xs font-mono font-semibold text-[#F5F5F5]">
+                  {ref.label}
+                </h4>
+                {ref.note && (
+                  <p className="text-[11px] font-sans text-[#A3A3A3] line-clamp-2">
+                    {ref.note}
+                  </p>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Footer Navigation */}
       <footer className="border-t border-[#262626] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#737373]">

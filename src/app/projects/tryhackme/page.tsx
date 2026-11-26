@@ -6,14 +6,19 @@ import {
   tryhackmeRooms,
   getTryHackMeStats,
 } from "@/data/tryhackme";
+import { allEvidence } from "@/data/evidence";
+import { ProjectHeader } from "@/components/projects/ProjectHeader";
+import { ProjectMethodology } from "@/components/projects/ProjectMethodology";
+import { ProjectEvidenceGallery } from "@/components/projects/ProjectEvidenceGallery";
+import { ProjectObjectives } from "@/components/projects/ProjectObjectives";
+import { ProjectRelatedContent } from "@/components/projects/ProjectRelatedContent";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Shield,
-  Terminal,
   FileText,
   ExternalLink,
+  CheckCircle2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -22,345 +27,337 @@ export const metadata: Metadata = {
     "Comprehensive hands-on penetration testing workspace documenting completed rooms, vulnerability analyses, and privilege escalation methodologies across TryHackMe security labs by Amar P.",
 };
 
-function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      role="img"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <title>GitHub</title>
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-    </svg>
-  );
-}
-
-const thmTools = [
-  "Nmap & NSE",
-  "Kerbrute",
-  "Impacket (GetNPUsers & secretsdump)",
-  "John the Ripper",
-  "Evil-WinRM",
-  "smbclient & enum4linux",
-  "Borg Backup",
-  "Gobuster",
-  "OpenSSH Client",
-  "Hashcat",
-];
-
-const thmDomains = [
+const thmPhases = [
   {
     title: "Active Directory & Enterprise Identity",
     count: "1 Room (3 Flags)",
     description:
       "Kerberos pre-authentication username harvesting, AS-REP Roasting against unconstrained accounts, SMB backup share forensics, DRSUAPI NTDS.DIT DCSync, and Pass-the-Hash remote access.",
+    techniques: ["Kerbrute User Harvesting", "AS-REP Roasting", "SMB Share Recon", "DCSync Dump", "Pass-the-Hash"],
+    tools: ["Kerbrute", "Impacket", "John the Ripper", "Evil-WinRM"],
   },
   {
-    title: "Linux Host Exploitation & PrivEsc",
+    title: "Linux Hardening, Forensics & Sudo Escalation",
     count: "1 Room (2 Flags)",
     description:
-      "Web directory discovery, Squid proxy hash cracking, encrypted Borg backup repository forensics, SSH foothold exploitation, and GTFOBins sudo script command injection.",
+      "Apache directory indexing exploitation, Squid proxy md5crypt hash cracking, encrypted Borg backup repository extraction, and sudo command substitution privilege escalation.",
+    techniques: ["Directory Indexing Recon", "MD5crypt Password Cracking", "Borg Backup Recovery", "Sudo Script Injection"],
+    tools: ["Nmap", "Gobuster", "John the Ripper", "Borg", "Bash"],
   },
+];
+
+const thmObjectives = [
+  {
+    title: "Active Directory Identity Compromise",
+    status: "Completed" as const,
+    description: "Successfully carried out domain user enumeration, AS-REP roasting, DCSync credential dump, and Pass-the-Hash WinRM administrative control.",
+  },
+  {
+    title: "Linux Host Forensics & Sudo Escapes",
+    status: "Completed" as const,
+    description: "Extracted encrypted Borg backups from exposed web servers and leveraged command substitution in sudo scripts to obtain root privileges.",
+  },
+  {
+    title: "Enterprise Machine Engagements",
+    status: "Active" as const,
+    description: "Expanding into advanced enterprise networks, Kerberoasting, and multi-tier Windows domain privilege escalation.",
+  },
+];
+
+const thmRelatedLinks = [
+  {
+    title: "Networking Fundamentals: TCP/IP & Protocols",
+    category: "Knowledge Base",
+    href: "/knowledge",
+    type: "knowledge" as const,
+  },
+  {
+    title: "Attacktive Directory CTF Walkthrough",
+    category: "Walkthrough",
+    href: "/writeups/attacktivedirectory",
+    type: "writeup" as const,
+  },
+  {
+    title: "Cyborg CTF Walkthrough",
+    category: "Walkthrough",
+    href: "/writeups/cyborg",
+    type: "writeup" as const,
+  },
+  {
+    title: "Evidence Vault: TryHackMe Artifacts",
+    category: "Evidence",
+    href: "/evidence?platform=TryHackMe",
+    type: "research" as const,
+  },
+];
+
+const roomLessons: Record<string, { objectives: string[]; methodology: string; lessons: string[] }> = {
+  attacktivedirectory: {
+    objectives: [
+      "Enumerate valid Active Directory usernames using Kerberos UDP port 88 pre-auth probing.",
+      "Identify service accounts with DONT_REQ_PREAUTH set and perform AS-REP roasting.",
+      "Crack Kerberos hashes offline with John the Ripper to obtain cleartext service credentials.",
+      "Enumerate hidden SMB administrative shares and recover backup administrative credentials.",
+      "Execute a DRSUAPI DCSync attack using secretsdump.py to dump all domain password hashes.",
+      "Obtain elevated interactive administrative access via Evil-WinRM Pass-the-Hash.",
+    ],
+    methodology:
+      "Initial full TCP port scan revealed a Windows Server 2019 Domain Controller (ATTACKTIVEDIREC.spookysec.local). Kerbrute rapidly validated domain usernames against port 88 without generating account lockouts. Impacket GetNPUsers.py retrieved an AS-REP ticket for svc-admin, cracked offline with John the Ripper. Authenticated SMB discovery uncovered a backup share containing base64 credentials for backup@spookysec.local. With directory replication rights, secretsdump.py performed a DCSync against NTDS.dit, providing the Administrator NTLM hash. Evil-WinRM provided remote administrative shell access via Pass-the-Hash.",
+    lessons: [
+      "Never disable Kerberos pre-authentication (DONT_REQ_PREAUTH) on user accounts unless strictly necessary for legacy compatibility.",
+      "Delegate directory replication rights (DS-Replication-Get-Changes) only to legitimate Domain Controllers.",
+      "Store domain backup scripts and configuration files in isolated privileged storage rather than standard SMB shares.",
+    ],
+  },
+  cyborg: {
+    objectives: [
+      "Identify open services and enumerate web directories on an Ubuntu Linux target.",
+      "Discover sensitive backup archives and encrypted configuration files exposed via web directory listings.",
+      "Crack Squid proxy MD5-crypt hashes using John the Ripper to recover backup passphrase.",
+      "Extract and mount an encrypted Borg backup archive to recover user SSH credentials.",
+      "Audit sudo permissions and weaponize unsanitized command substitution in a root backup script.",
+    ],
+    methodology:
+      "Nmap scanning identified OpenSSH on port 22 and Apache 2.4.18 on port 80. Directory brute-forcing uncovered /admin and /etc with indexing enabled, revealing a music_archive Borg repository and squid.conf with password hashes. John the Ripper cracked the hash in under 5 seconds. Using the cracked passphrase, Borg extracted the user's home directory from the repository, uncovering plaintext SSH keys for user alex. After SSH login, sudo -l revealed permission to execute /etc/mp3.py as root. By passing shell commands through the script's command substitution syntax, root shell access was established.",
+    lessons: [
+      "Disable Apache directory indexing (Options -Indexes) across all production and internal web roots.",
+      "Avoid storing backup repositories in web-accessible directories even when encrypted.",
+      "Audit sudoers configurations to avoid wildcard script execution or command substitution vulnerabilities in helper binaries.",
+    ],
+  },
+};
+
+const thmTools = [
+  "Kerbrute",
+  "Impacket (GetNPUsers, secretsdump)",
+  "Evil-WinRM",
+  "John the Ripper",
+  "Hashcat",
+  "SMBClient",
+  "BorgBackup",
+  "Nmap",
+  "Gobuster",
 ];
 
 export default function TryHackMeProjectPage() {
   const stats = getTryHackMeStats();
 
+  // Filter genuine TryHackMe evidence from Evidence Vault
+  const thmEvidence = allEvidence.filter((e) => e.platform === "TryHackMe");
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-16">
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#737373]">
-        <Link href="/" className="hover:text-[#F5F5F5] transition-colors">
-          Home
-        </Link>
-        <span>/</span>
-        <Link href="/#projects" className="hover:text-[#F5F5F5] transition-colors">
-          Projects
-        </Link>
-        <span>/</span>
-        <span className="text-[#34D399]">TryHackMe</span>
-      </nav>
+      {/* 1. Project Overview Header */}
+      <ProjectHeader
+        platform="TryHackMe"
+        title="TryHackMe — Machine Exploitation & Active Directory"
+        subtitle="Kerberos Pre-Auth Roasting, DCSync Telemetry & Linux PrivEsc"
+        description="A specialized penetration testing workspace documenting full compromise narratives across hands-on TryHackMe security rooms. Each machine documents initial reconnaissance, credential harvesting, privilege escalation, flag proofs, and enterprise defensive mitigations."
+        status="100% Solved · 5 Flags"
+        statusType="completed"
+        stats={[
+          { label: "Documented Rooms", value: `${stats.completedRooms} / ${stats.totalRooms} Rooms` },
+          { label: "Flags Captured", value: `${stats.totalFlags} / ${stats.totalFlags} Flags` },
+          { label: "Evidence Artifacts", value: `${thmEvidence.length} Captures` },
+          { label: "Focus", value: "Active Directory & PrivEsc" },
+        ]}
+        repoUrl={tryhackmeProjectMeta.repoUrl}
+        parentLink={{ label: "Projects", href: "/#projects" }}
+      />
 
-      {/* Project Header */}
-      <header className="space-y-6 border-b border-[#262626] pb-10">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span className="rounded bg-[#121212] px-2.5 py-1 border border-[#262626] text-[#34D399] uppercase tracking-wider font-semibold">
-            {tryhackmeProjectMeta.platform}
-          </span>
-          <span className="text-[#525252]">·</span>
-          <span className="text-[#A3A3A3]">{tryhackmeProjectMeta.subtitle}</span>
-        </div>
+      {/* 2. Technical Methodology */}
+      <ProjectMethodology
+        title="Technical Methodology & Assessment Phases"
+        subtitle="Offensive engineering workflows executed across Kerberos authentication, SMB shares, and backup archives."
+        phases={thmPhases}
+        toolsUsed={thmTools}
+      />
 
-        <div className="space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F5F5F5]">
-            {tryhackmeProjectMeta.title}
-          </h1>
-          <p className="text-lg sm:text-xl font-mono text-[#A3A3A3] font-medium">
-            Active Directory, Network Exploitation &amp; System Privilege Escalation
+      {/* 3. Individual Room Deep-Dives */}
+      <section className="space-y-12">
+        <div className="space-y-1 border-b border-[#262626] pb-3">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F5F5F5] font-sans">
+            Individual Machine Assessments
+          </h2>
+          <p className="text-xs text-[#A3A3A3] font-sans">
+            Comprehensive breakdown of each completed challenge room, attack path, tools, and defensive takeaways.
           </p>
         </div>
 
-        <p className="text-sm sm:text-base text-[#A3A3A3] max-w-3xl font-sans leading-relaxed">
-          {tryhackmeProjectMeta.description} Each room walkthrough adheres to professional penetration testing standards with reproducible command sequences, visual proof-of-concept evidence, MITRE ATT&amp;CK® enterprise mappings, and actionable defensive remediations.
-        </p>
+        <div className="space-y-10">
+          {tryhackmeRooms.map((room) => {
+            const details = roomLessons[room.id];
+            const roomEvidence = thmEvidence.filter((e) => e.labSlug === room.id);
 
-        {/* Action Bar */}
-        <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
-          <a
-            href={tryhackmeProjectMeta.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded bg-[#F5F5F5] text-[#090909] px-4 py-2 font-medium hover:bg-[#34D399] transition-colors"
-          >
-            <GithubIcon className="h-3.5 w-3.5" />
-            <span>TryHackMe Repository Hub</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
-          <Link
-            href="/labs?platform=TryHackMe"
-            className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#F5F5F5] hover:border-[#34D399]/40 hover:text-[#34D399] transition-colors"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            <span>Interactive Lab Filter</span>
-          </Link>
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-1.5 text-[#737373] hover:text-[#F5F5F5] transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Projects</span>
-          </Link>
-        </div>
-      </header>
+            return (
+              <article
+                key={room.id}
+                className="rounded-xl border border-[#262626] bg-[#121212]/40 p-6 sm:p-8 space-y-6"
+              >
+                {/* Room Title Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262626] pb-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-xs font-mono">
+                      <span className="text-[#34D399] font-medium">{room.targetOS}</span>
+                      <span className="text-[#525252]">·</span>
+                      <span className="text-[#A3A3A3]">{room.difficulty}</span>
+                      <span className="text-[#525252]">·</span>
+                      <span className="text-[#F5F5F5] font-semibold">{room.flagsCaptured}</span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#F5F5F5] font-sans">
+                      {room.title}
+                    </h3>
+                    <p className="text-xs font-mono text-[#34D399]">
+                      {room.subtitle}
+                    </p>
+                  </div>
 
-      {/* 1. Project Overview */}
-      <section id="overview" className="space-y-6">
-        <div className="space-y-1">
-          <span className="text-xs font-mono text-[#34D399] uppercase tracking-wider">
-            Offensive Security Context
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-            Project Overview
-          </h2>
-        </div>
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/writeups/${room.walkthroughSlug}`}
+                      className="inline-flex items-center gap-1.5 rounded bg-[#181818] border border-[#262626] px-3.5 py-1.5 text-xs font-mono text-[#34D399] hover:bg-[#202020] transition-colors"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      <span>Full Walkthrough</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4 text-sm text-[#A3A3A3] font-sans leading-relaxed">
-            <p>
-              **TryHackMe** provides practical, hands-on cybersecurity environments that test multi-stage penetration testing capabilities across real-world systems. Rather than simulated quizzes, challenge machines require practical competency in Active Directory domain auditing, Kerberos protocol attacks, network service exploitation, Linux privilege escalation, and credential forensics.
-            </p>
-            <p>
-              This workspace maintains my verified records of completed TryHackMe challenge rooms. Every write-up documents initial reconnaissance, credential harvesting, lateral movement vectors, privilege escalation to domain administrator or root, captured flag proofs, and enterprise defensive hardening blueprints.
-            </p>
-            <p>
-              New rooms are systematically cataloged here as they are solved, providing an authentic, transparent view of technical problem-solving and offensive security skills.
-            </p>
-          </div>
-
-          {/* Authentic Logo Container */}
-          <div className="lg:col-span-5 space-y-2">
-            <div className="relative rounded-lg border border-[#262626] bg-[#090909] overflow-hidden p-4 sm:p-6 flex items-center justify-center">
-              <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
-                <Image
-                  src="/image/tryhackme-logo.png"
-                  alt="TryHackMe Logo"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </div>
-            <p className="text-[11px] font-mono text-[#737373] text-center">
-              TryHackMe — Practical Machine Exploitation
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Room Progress Tracker */}
-      <section id="progress" className="space-y-6">
-        <div className="space-y-1">
-          <span className="text-xs font-mono text-[#34D399] uppercase tracking-wider">
-            Quantitative Tracking
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-            Room Progress
-          </h2>
-          <p className="text-xs text-[#737373] font-mono">
-            Metrics reflect verified completions across TryHackMe machines and captured flags.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-1">
-            <span className="text-[10px] text-[#737373] uppercase block">Total Documented</span>
-            <span className="text-2xl font-bold text-[#F5F5F5]">{stats.totalRooms}</span>
-            <span className="text-[10px] text-[#737373] block">Official Rooms</span>
-          </div>
-
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-1">
-            <span className="text-[10px] text-[#737373] uppercase block">Completed</span>
-            <span className="text-2xl font-bold text-[#34D399]">{stats.completedRooms}</span>
-            <span className="text-[10px] text-[#737373] block">100% Solved</span>
-          </div>
-
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-1">
-            <span className="text-[10px] text-[#737373] uppercase block">Flags Captured</span>
-            <span className="text-2xl font-bold text-[#34D399]">{stats.totalFlags} / {stats.totalFlags}</span>
-            <span className="text-[10px] text-[#737373] block">Flag Proof Validated</span>
-          </div>
-
-          <div className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-1">
-            <span className="text-[10px] text-[#737373] uppercase block">Pass Rate</span>
-            <span className="text-2xl font-bold text-[#34D399]">100%</span>
-            <span className="text-[10px] text-[#737373] block">Challenge Completion</span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Challenge Domains */}
-      <section id="domains" className="space-y-6">
-        <div className="space-y-1">
-          <span className="text-xs font-mono text-[#34D399] uppercase tracking-wider">
-            Focus Areas
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-            Technical Domains
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {thmDomains.map((dom) => (
-            <div
-              key={dom.title}
-              className="rounded-lg border border-[#262626] bg-[#121212]/60 p-5 space-y-2 hover:border-[#34D399]/40 transition-colors"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-semibold text-[#F5F5F5]">
-                  {dom.title}
-                </h3>
-                <span className="font-mono text-xs text-[#34D399]">
-                  {dom.count}
-                </span>
-              </div>
-              <p className="text-xs text-[#A3A3A3] font-sans leading-relaxed">
-                {dom.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Practical Write-ups (Single parent section grouping all rooms) */}
-      <section id="writeups" className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#262626] pb-3">
-          <div className="space-y-1">
-            <span className="text-xs font-mono text-[#34D399] uppercase tracking-wider">
-              Documented Solutions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-              Practical Write-ups
-            </h2>
-          </div>
-          <span className="font-mono text-xs text-[#737373]">
-            {tryhackmeRooms.length} Rooms Available
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          {tryhackmeRooms.map((room) => (
-            <article
-              key={room.id}
-              className="rounded-lg border border-[#262626] bg-[#121212]/60 p-5 hover:border-[#34D399]/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="space-y-2 flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                  <span className="text-[#34D399]">{room.targetOS}</span>
-                  <span className="text-[#525252]">·</span>
-                  <span className="text-[#A3A3A3]">{room.difficulty}</span>
-                  <span className="text-[#525252]">·</span>
-                  <span className="text-[#F5F5F5] font-semibold">{room.flagsCaptured}</span>
+                    <Link
+                      href={`/evidence?search=${encodeURIComponent(room.id)}`}
+                      className="inline-flex items-center gap-1.5 rounded bg-[#181818] border border-[#262626] px-3.5 py-1.5 text-xs font-mono text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
+                    >
+                      <Shield className="h-3 w-3 text-[#34D399]" />
+                      <span>{roomEvidence.length} Evidence</span>
+                    </Link>
+                  </div>
                 </div>
-                <h3 className="text-base font-semibold text-[#F5F5F5]">
-                  {room.title}
-                </h3>
-                <p className="text-xs text-[#A3A3A3] font-sans line-clamp-2 leading-relaxed">
-                  {room.shortDescription}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
+
+                {/* Summary & Methodology */}
+                <div className="space-y-3 text-xs font-sans text-[#A3A3A3] leading-relaxed">
+                  <p>{room.shortDescription}</p>
+                  {details && (
+                    <div className="rounded-lg border border-[#262626] bg-[#0c0c0c] p-4 space-y-1">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#34D399] font-semibold block">
+                        Technical Attack Narrative &amp; Methodology:
+                      </span>
+                      <p className="text-xs text-[#D4D4D4] leading-relaxed">
+                        {details.methodology}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Learning Objectives & Lessons Learned */}
+                {details && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    {/* Objectives */}
+                    <div className="rounded-lg border border-[#262626] bg-[#0c0c0c] p-4 space-y-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#34D399] font-semibold block">
+                        Assessed Objectives:
+                      </span>
+                      <ul className="space-y-1.5 text-xs text-[#A3A3A3] font-sans">
+                        {details.objectives.map((obj, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399] shrink-0 mt-0.5" />
+                            <span>{obj}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Defensive Lessons */}
+                    <div className="rounded-lg border border-[#262626] bg-[#0c0c0c] p-4 space-y-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-semibold block">
+                        Defensive Hardening Takeaways:
+                      </span>
+                      <ul className="space-y-1.5 text-xs text-[#A3A3A3] font-sans">
+                        {details.lessons.map((les, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-amber-400 font-mono shrink-0">·</span>
+                            <span>{les}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {/* Techniques & Tool badges */}
+                <div className="pt-2 border-t border-[#1f1f1f] flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="text-[#737373] text-[11px]">Applied Techniques:</span>
                   {room.techniques.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded bg-[#171717] border border-[#262626] px-2 py-0.5 text-[11px] font-mono text-[#888888]"
+                      className="rounded bg-[#090909] px-2 py-0.5 text-[10px] text-[#A3A3A3] border border-[#262626]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              <div className="shrink-0 flex flex-wrap items-center gap-3 font-mono text-xs">
-                <Link
-                  href={`/writeups/${room.walkthroughSlug}`}
-                  className="inline-flex items-center gap-1.5 rounded bg-[#171717] border border-[#262626] px-3.5 py-1.5 text-[#F5F5F5] hover:border-[#34D399]/40 hover:text-[#34D399] transition-colors"
-                >
-                  <FileText className="h-3.5 w-3.5 text-[#34D399]" />
-                  <span>Read Write-up</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
+                {/* Evidence Artifacts Preview for this Room */}
+                {roomEvidence.length > 0 && (
+                  <div className="pt-3 border-t border-[#1f1f1f] space-y-3">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="text-[#A3A3A3]">
+                        Captured Evidence Artifacts ({roomEvidence.length} Total)
+                      </span>
+                      <Link
+                        href={`/evidence?search=${encodeURIComponent(room.id)}`}
+                        className="text-[#34D399] hover:underline"
+                      >
+                        Inspect all {roomEvidence.length} in Evidence Vault &rarr;
+                      </Link>
+                    </div>
 
-                <a
-                  href={room.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#737373] hover:text-[#F5F5F5] transition-colors px-2 py-1"
-                >
-                  <GithubIcon className="h-3.5 w-3.5" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-
-                <a
-                  href={room.roomUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#737373] hover:text-[#34D399] transition-colors px-2 py-1"
-                >
-                  <span>THM Room</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </div>
-            </article>
-          ))}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                      {roomEvidence.slice(0, 6).map((ev) => (
+                        <Link
+                          key={ev.id}
+                          href={`/evidence/${ev.id}`}
+                          className="group rounded border border-[#262626] bg-[#090909] overflow-hidden hover:border-[#34D399]/40 transition-colors block"
+                        >
+                          <div className="relative aspect-video w-full">
+                            <Image
+                              src={ev.filePath}
+                              alt={ev.title}
+                              fill
+                              sizes="150px"
+                              className="object-contain p-0.5 group-hover:scale-105 transition-transform"
+                            />
+                          </div>
+                          <div className="p-1.5 text-[9px] font-mono text-[#A3A3A3] truncate">
+                            {ev.title}
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* 5. Toolchain */}
-      <section id="tools" className="space-y-6">
-        <div className="space-y-1">
-          <span className="text-xs font-mono text-[#34D399] uppercase tracking-wider">
-            Toolchain
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
-            Tools Used
-          </h2>
-        </div>
+      {/* 3. Evidence Vault Integration */}
+      <ProjectEvidenceGallery
+        platformName="TryHackMe"
+        evidenceItems={thmEvidence}
+        allEvidenceSearchHref="/evidence?platform=TryHackMe"
+      />
 
-        <div className="flex flex-wrap gap-2">
-          {thmTools.map((tool) => (
-            <span
-              key={tool}
-              className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-3 py-1.5 font-mono text-xs text-[#F5F5F5]"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[#34D399]" />
-              <span>{tool}</span>
-            </span>
-          ))}
-        </div>
-      </section>
+      {/* 4. Curriculum Objectives & Progress */}
+      <ProjectObjectives
+        title="TryHackMe Learning Objectives & Milestone Progress"
+        subtitle="Competency validation across enterprise identity, Kerberos attack primitives, and Linux forensics."
+        objectives={thmObjectives}
+      />
+
+      {/* 5. Related Documentation Links */}
+      <ProjectRelatedContent
+        links={thmRelatedLinks}
+      />
 
       {/* Footer Navigation */}
       <footer className="border-t border-[#262626] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#737373]">
@@ -371,13 +368,22 @@ export default function TryHackMeProjectPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Featured Projects</span>
         </Link>
-        <Link
-          href="/writeups"
-          className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline"
-        >
-          <span>View All Technical Write-ups</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/projects/pentest-garage"
+            className="hover:text-[#F5F5F5] transition-colors"
+          >
+            Pentest Garage Project
+          </Link>
+          <span className="text-[#333]">·</span>
+          <Link
+            href="/projects/ine"
+            className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline"
+          >
+            <span>INE Security Hub</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </footer>
     </div>
   );
