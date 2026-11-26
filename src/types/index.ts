@@ -180,3 +180,32 @@ export interface ResearchEntry {
   contentFile?: string;
 }
 
+export type EvidenceType =
+  | "Screenshot"
+  | "Terminal Output"
+  | "Nmap Scan"
+  | "Enumeration"
+  | "Configuration"
+  | "Log"
+  | "PCAP"
+  | "Technical Note"
+  | "Artifact";
+
+export interface EvidenceItem {
+  id: string;
+  title: string;
+  description: string;
+  platform: "INE" | "TryHackMe" | "Pentest Garage" | "Independent Research";
+  relatedLab: string;
+  labSlug: string;
+  evidenceType: EvidenceType;
+  date?: string;
+  tags: string[];
+  filePath: string;
+  relatedWalkthroughUrl?: string;
+  relatedResearchUrl?: string;
+  aspectRatio?: string;
+  isTextArtifact?: boolean;
+  rawContent?: string;
+}
+

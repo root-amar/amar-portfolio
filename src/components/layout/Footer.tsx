@@ -51,6 +51,9 @@ export function Footer() {
               <Link href="/research" className="hover:text-[#34D399] transition-colors">
                 Research Journal
               </Link>
+              <Link href="/evidence" className="hover:text-[#34D399] transition-colors">
+                Evidence Vault
+              </Link>
               <Link href="/writeups" className="hover:text-[#34D399] transition-colors">
                 Write-ups
               </Link>

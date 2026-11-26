@@ -100,16 +100,26 @@ export default async function WalkthroughDetailPage({ params }: PageProps) {
           <span>Back to write-ups</span>
         </Link>
 
-        <a
-          href={walkthrough.githubFileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[#888888] hover:text-[#F5F5F5] transition-colors"
-        >
-          <GithubIcon className="h-3.5 w-3.5" />
-          <span>View on GitHub</span>
-          <ArrowUpRight className="h-3 w-3 text-[#34D399]" />
-        </a>
+        <div className="flex items-center gap-4">
+          <Link
+            href={`/evidence?search=${encodeURIComponent(walkthrough.slug)}`}
+            className="inline-flex items-center gap-1.5 text-[#888888] hover:text-[#34D399] transition-colors"
+          >
+            <Shield className="h-3.5 w-3.5 text-[#34D399]" />
+            <span>Evidence Vault</span>
+          </Link>
+
+          <a
+            href={walkthrough.githubFileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[#888888] hover:text-[#F5F5F5] transition-colors"
+          >
+            <GithubIcon className="h-3.5 w-3.5" />
+            <span>View on GitHub</span>
+            <ArrowUpRight className="h-3 w-3 text-[#34D399]" />
+          </a>
+        </div>
       </div>
 
       {/* Full-width Article Header (Unboxed, clean editorial style) */}
