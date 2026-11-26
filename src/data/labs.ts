@@ -385,3 +385,35 @@ export const allLabs: LabItem[] = [
   ...getTryHackMeLabItems(),
 ];
 
+/**
+ * Calculates aggregate portfolio metrics dynamically from the single source of truth.
+ * Ensures consistent stats across Homepage, Lab Tracker, and Project Pages.
+ */
+export function getCentralizedStats() {
+  const totalCompletedLabs = allLabs.filter((l) => l.status === "Completed").length;
+
+  let totalFlags = 0;
+  let pentestGaragePoints = 0;
+
+  for (const lab of allLabs) {
+    if (lab.platform === "Pentest Garage") {
+      const ptsMatch = lab.flagsOrPoints.match(/(\d+)\s*PTS/i);
+      if (ptsMatch) {
+        pentestGaragePoints += parseInt(ptsMatch[1], 10);
+      }
+    } else {
+      const flagMatch = lab.flagsOrPoints.match(/(\d+)\s*\/\s*(\d+)\s*Flags/i);
+      if (flagMatch) {
+        totalFlags += parseInt(flagMatch[1], 10);
+      }
+    }
+  }
+
+  return {
+    totalCompletedLabs,
+    totalFlags,
+    pentestGaragePoints,
+    pentestGaragePointsFormatted: `${pentestGaragePoints.toLocaleString()} PTS`,
+  };
+}
+

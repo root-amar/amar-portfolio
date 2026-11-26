@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import { LabTracker } from "@/components/labs/LabTracker";
-import { allLabs } from "@/data/labs";
+import { allLabs, getCentralizedStats } from "@/data/labs";
 import { Shield } from "lucide-react";
 
 export const metadata = {
@@ -9,6 +8,8 @@ export const metadata = {
 };
 
 export default function LabsPage() {
+  const stats = getCentralizedStats();
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 space-y-10">
       {/* Header */}
@@ -27,24 +28,22 @@ export default function LabsPage() {
         {/* Quick Summary Pill Bar */}
         <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs text-[#A3A3A3]">
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#F5F5F5] font-semibold">{allLabs.length}</span>
+            <span className="text-[#F5F5F5] font-semibold">{stats.totalCompletedLabs}</span>
             <span>Total Completed Labs</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#34D399] font-semibold">82</span>
+            <span className="text-[#34D399] font-semibold">{stats.totalFlags}</span>
             <span>Flags Captured</span>
           </div>
           <div className="flex items-center gap-1.5 rounded bg-[#121212] px-3 py-1 border border-[#262626]">
-            <span className="text-[#F5F5F5] font-semibold">2,050+</span>
+            <span className="text-[#F5F5F5] font-semibold">{stats.pentestGaragePoints.toLocaleString()}</span>
             <span>CTF Points</span>
           </div>
         </div>
       </div>
 
-      {/* Interactive Tracker Component wrapped in Suspense */}
-      <Suspense fallback={<div className="font-mono text-xs text-[#A3A3A3]">Loading tracker data...</div>}>
-        <LabTracker initialLabs={allLabs} />
-      </Suspense>
+      {/* Interactive Tracker Component renders immediately without blocking */}
+      <LabTracker initialLabs={allLabs} />
     </div>
   );
 }

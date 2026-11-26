@@ -62,7 +62,7 @@ export const featuredProjects: Project[] = [
     platform: "Pentest Garage",
     stats: [
       { label: "Completed", value: "12 Challenges" },
-      { label: "Points Earned", value: "2,050+ PTS" },
+      { label: "Points Earned", value: "2,150 PTS" },
       { label: "Domains", value: "Web, AI & Linux" },
     ],
     description:

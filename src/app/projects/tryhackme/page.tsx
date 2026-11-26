@@ -11,9 +11,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Shield,
-  Layers,
   Terminal,
-  CheckCircle2,
   FileText,
   ExternalLink,
 } from "lucide-react";

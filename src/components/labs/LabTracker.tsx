@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { LabItem } from "@/types";
 import { Search, ExternalLink, Filter, CheckCircle2, Shield } from "lucide-react";
@@ -10,17 +9,62 @@ interface LabTrackerProps {
   initialLabs: LabItem[];
 }
 
-export function LabTracker({ initialLabs }: LabTrackerProps) {
-  const searchParams = useSearchParams();
-  const queryPlatform = searchParams.get("platform") || "All";
+const PLATFORMS = ["All", "INE", "Pentest Garage", "TryHackMe"] as const;
+const DIFFICULTIES = ["All", "Easy", "Medium", "Hard"] as const;
 
+export function LabTracker({ initialLabs }: LabTrackerProps) {
   const [search, setSearch] = useState("");
-  const [platformOverride, setPlatformOverride] = useState<string | null>(null);
+  const [selectedPlatform, setSelectedPlatform] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
 
-  const selectedPlatform = platformOverride ?? queryPlatform;
-  const platforms = ["All", "INE", "Pentest Garage", "TryHackMe"];
-  const difficulties = ["All", "Easy", "Medium", "Hard"];
+  // Safely synchronize platform query parameter from URL after initial render without blocking Suspense
+  useEffect(() => {
+    const syncPlatformFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const platformParam = params.get("platform");
+      if (platformParam) {
+        const matched = PLATFORMS.find(
+          (p) => p.toLowerCase() === platformParam.toLowerCase()
+        );
+        setSelectedPlatform(matched || platformParam);
+      } else {
+        setSelectedPlatform("All");
+      }
+    };
+
+    syncPlatformFromUrl();
+
+    const handlePopState = () => {
+      syncPlatformFromUrl();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const handlePlatformChange = useCallback((platform: string) => {
+    setSelectedPlatform(platform);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (platform === "All") {
+        url.searchParams.delete("platform");
+      } else {
+        url.searchParams.set("platform", platform);
+      }
+      window.history.pushState({}, "", url.toString());
+    }
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setSearch("");
+    setSelectedPlatform("All");
+    setSelectedDifficulty("All");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("platform");
+      window.history.pushState({}, "", url.toString());
+    }
+  }, []);
 
   const filteredLabs = initialLabs.filter((lab) => {
     const matchesSearch =
@@ -57,10 +101,10 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
           {/* Platform filter tabs */}
           <div className="flex rounded border border-[#262626] bg-[#121212] p-0.5">
-            {platforms.map((p) => (
+            {PLATFORMS.map((p) => (
               <button
                 key={p}
-                onClick={() => setPlatformOverride(p)}
+                onClick={() => handlePlatformChange(p)}
                 className={`px-3 py-1 rounded transition-colors ${
                   selectedPlatform.toLowerCase() === p.toLowerCase()
                     ? "bg-[#1f1f1f] text-[#34D399] font-medium"
@@ -80,7 +124,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
               onChange={(e) => setSelectedDifficulty(e.target.value)}
               className="bg-transparent text-xs text-[#F5F5F5] focus:outline-none cursor-pointer"
             >
-              {difficulties.map((d) => (
+              {DIFFICULTIES.map((d) => (
                 <option key={d} value={d} className="bg-[#121212] text-[#F5F5F5]">
                   Difficulty: {d}
                 </option>
@@ -97,11 +141,7 @@ export function LabTracker({ initialLabs }: LabTrackerProps) {
         </span>
         {(search || selectedPlatform !== "All" || selectedDifficulty !== "All") && (
           <button
-            onClick={() => {
-              setSearch("");
-              setPlatformOverride("All");
-              setSelectedDifficulty("All");
-            }}
+            onClick={handleResetFilters}
             className="text-[#34D399] hover:underline"
           >
             Reset Filters

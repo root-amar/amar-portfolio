@@ -160,3 +160,23 @@ export interface WalkthroughItem {
   searchBody: string;
 }
 
+export type ResearchStatus = "Ongoing" | "Completed" | "Archived";
+
+export interface ResearchEntry {
+  title: string;
+  slug: string;
+  description: string;
+  date: string; // e.g. "2026-11"
+  category: string;
+  tools: string[];
+  tags: string[];
+  status: ResearchStatus;
+  objective?: string;
+  environment?: string;
+  findingsSummary?: string;
+  relatedResearchSlugs?: string[];
+  relatedWriteupSlugs?: string[];
+  relatedKnowledgeSlugs?: string[];
+  contentFile?: string;
+}
+
