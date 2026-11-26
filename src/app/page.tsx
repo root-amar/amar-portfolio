@@ -50,20 +50,20 @@ export default function HomePage() {
               {/* Integrated INE eCPPT Sub-Track Extension directly under the INE tracks */}
               {project.id === "ine-ewpt" && (
                 <div className="rounded-xl border border-[#262626] bg-[#121212]/40 p-5 sm:p-6 hover:border-[#EF4444]/40 transition-colors">
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div className="md:col-span-4 rounded-lg border border-[#262626] bg-[#090909] p-3 flex items-center justify-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                    <div className="lg:col-span-6 rounded-lg border border-[#262626] bg-[#090909] p-1 flex items-center justify-center overflow-hidden">
                       <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
                         <Image
                           src={ecpptProjectMeta.logoPath}
                           alt={ecpptProjectMeta.logoAlt}
                           fill
-                          sizes="(max-width: 768px) 100vw, 320px"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"
                           className="object-contain"
                         />
                       </div>
                     </div>
 
-                    <div className="md:col-span-8 space-y-3">
+                    <div className="lg:col-span-6 space-y-3">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                         <span className="text-[#F87171] uppercase tracking-wider font-semibold">
                           INE · Independent Study Track

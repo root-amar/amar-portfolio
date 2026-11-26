@@ -76,7 +76,7 @@ export default function ECPPTProjectPage() {
       {/* Header & Custom eCPPT Logo */}
       <header className="border-b border-[#262626] pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="rounded bg-[#121212] px-2.5 py-1 border border-[#EF4444]/30 text-[#F87171] uppercase tracking-wider font-semibold">
                 {ecpptProjectMeta.platform}
@@ -141,14 +141,14 @@ export default function ECPPTProjectPage() {
           </div>
 
           {/* Authentic Custom Logo Frame */}
-          <div className="lg:col-span-5 space-y-2">
-            <div className="relative rounded-lg border border-[#262626] bg-[#090909] p-4 sm:p-6 flex items-center justify-center">
+          <div className="lg:col-span-6 space-y-2">
+            <div className="relative rounded-lg border border-[#262626] bg-[#090909] p-1 flex items-center justify-center overflow-hidden">
               <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
                 <Image
                   src={ecpptProjectMeta.logoPath}
                   alt={ecpptProjectMeta.logoAlt}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 540px"
                   className="object-contain"
                   priority
                 />

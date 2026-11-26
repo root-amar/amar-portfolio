@@ -85,7 +85,7 @@ export default async function ECPPTRoomDetailPage({ params }: RoomPageProps) {
       {/* Room Header */}
       <header className="border-b border-[#262626] pb-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="rounded border border-[#EF4444]/30 bg-[#EF4444]/10 px-2.5 py-0.5 text-[#F87171] font-semibold">
                 Module {room.moduleNumber}
@@ -144,14 +144,14 @@ export default async function ECPPTRoomDetailPage({ params }: RoomPageProps) {
           </div>
 
           {/* Custom eCPPT Badge */}
-          <div className="lg:col-span-4">
-            <div className="rounded-lg border border-[#262626] bg-[#090909] p-4 flex items-center justify-center">
+          <div className="lg:col-span-5">
+            <div className="rounded-lg border border-[#262626] bg-[#090909] p-1 flex items-center justify-center overflow-hidden">
               <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
                 <Image
                   src={ecpptProjectMeta.logoPath}
                   alt={ecpptProjectMeta.logoAlt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 320px"
+                  sizes="(max-width: 768px) 100vw, 440px"
                   className="object-contain"
                   priority
                 />

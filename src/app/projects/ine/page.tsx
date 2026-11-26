@@ -159,7 +159,11 @@ export default function INEOverviewPage() {
           >
             <div>
               {/* Custom Shield Frame */}
-              <div className="border-b border-[#262626] bg-[#090909] p-5 flex items-center justify-center">
+              <div
+                className={`border-b border-[#262626] bg-[#090909] flex items-center justify-center ${
+                  track.id === "ecppt" ? "p-1" : "p-5"
+                }`}
+              >
                 <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
                   <Image
                     src={track.image}
