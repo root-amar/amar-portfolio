@@ -85,7 +85,7 @@ export function Navbar() {
           ))}
           <div className="pt-2 border-t border-[#262626] px-3 flex items-center gap-2 text-xs font-mono text-[#737373]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
-            <span>Ethical Hacker &amp; Security Researcher</span>
+            <span>Penetration Tester &amp; Security Researcher</span>
           </div>
         </div>
       )}

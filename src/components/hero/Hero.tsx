@@ -20,7 +20,7 @@ export function Hero() {
               Amar P.
             </h1>
             <p className="text-xl sm:text-2xl md:text-3xl font-mono text-[#A3A3A3] font-medium tracking-tight">
-              Ethical Hacker &amp; Security Researcher
+              Penetration Tester &amp; Security Researcher
             </p>
           </div>
 

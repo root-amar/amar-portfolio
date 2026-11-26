@@ -161,7 +161,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-[#A3A3A3] font-sans leading-relaxed">
             <div className="space-y-4">
               <p>
-                I am an ethical hacker and security researcher committed to practical, reproducible vulnerability research. My work focuses on real attack surfaces: web application logic flaws, system privilege escalation, network protocol exploitation, and defensive remediation.
+                I am a penetration tester and security researcher committed to practical, reproducible vulnerability research. My work focuses on real attack surfaces: web application logic flaws, system privilege escalation, network protocol exploitation, and defensive remediation.
               </p>
               <p>
                 Rather than relying on automated scanners or theory, every finding is verified through command-line execution, source code inspection, and verifiable proof-of-concept exploits.

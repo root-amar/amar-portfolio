@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Amar P. — Ethical Hacker & Security Researcher",
+  title: "Amar P. — Penetration Tester & Security Researcher",
   description:
     "Practical penetration testing portfolio, vulnerability assessments, and CTF research walkthroughs by Amar P.",
 };

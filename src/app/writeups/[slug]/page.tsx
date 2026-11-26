@@ -223,7 +223,7 @@ export default async function WalkthroughDetailPage({ params }: PageProps) {
               </a>
             </div>
             <p className="text-xs text-[#A3A3A3] font-sans leading-relaxed">
-              Ethical Hacker & Security Researcher. This technical report was verified in an authorized lab environment and synchronized directly from the official {walkthrough.platform} repository.
+              Penetration Tester & Security Researcher. This technical report was verified in an authorized lab environment and synchronized directly from the official {walkthrough.platform} repository.
             </p>
           </div>
         </div>

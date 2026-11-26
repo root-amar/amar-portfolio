@@ -28,7 +28,7 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export const metadata = {
   title: "About — Amar P.",
-  description: "About Amar P., Ethical Hacker & Security Researcher.",
+  description: "About Amar P., Penetration Tester & Security Researcher.",
 };
 
 export default function AboutPage() {
@@ -130,7 +130,7 @@ export default function AboutPage() {
           About Amar P.
         </h1>
         <p className="text-lg text-[#A3A3A3] font-mono">
-          Ethical Hacker &amp; Security Researcher
+          Penetration Tester &amp; Security Researcher
         </p>
       </div>
 

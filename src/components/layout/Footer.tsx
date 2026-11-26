@@ -29,7 +29,7 @@ export function Footer() {
               <span className="text-[#34D399] text-xs">Security Research</span>
             </div>
             <p className="text-xs text-[#A3A3A3] leading-relaxed font-sans">
-              Ethical Hacker & Security Researcher. Documenting offensive security methodology, vulnerability root-cause analysis, and practical penetration testing.
+              Penetration Tester & Security Researcher. Documenting offensive security methodology, vulnerability root-cause analysis, and practical penetration testing.
             </p>
           </div>
 
