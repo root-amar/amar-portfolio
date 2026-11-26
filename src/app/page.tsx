@@ -1,8 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { featuredProjects } from "@/data/projects";
 import { allLabs } from "@/data/labs";
+import { ecpptModules, ecpptProjectMeta, ecpptRooms, getECPPTStats } from "@/data/projects/ine-ecppt";
 import walkthroughsData from "@/data/walkthroughs-index.json";
 import { knowledgeItems } from "@/data/knowledge";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +14,7 @@ export default function HomePage() {
   const recentWriteups = [...walkthroughsData]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .slice(0, 5);
+  const ecpptStats = getECPPTStats(ecpptModules, ecpptRooms);
 
   return (
     <div className="space-y-20 sm:space-y-24 pb-24">
@@ -41,7 +44,92 @@ export default function HomePage() {
         {/* Alternating Project Showcase */}
         <div className="space-y-10 sm:space-y-12">
           {featuredProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
+            <div key={project.id} className="space-y-6">
+              <ProjectCard project={project} index={idx} />
+
+              {/* Integrated INE eCPPT Sub-Track Extension directly under the INE tracks */}
+              {project.id === "ine-ewpt" && (
+                <div className="rounded-xl border border-[#262626] bg-[#121212]/40 p-5 sm:p-6 hover:border-[#EF4444]/40 transition-colors">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div className="md:col-span-4 rounded-lg border border-[#262626] bg-[#090909] p-3 flex items-center justify-center">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
+                        <Image
+                          src={ecpptProjectMeta.logoPath}
+                          alt={ecpptProjectMeta.logoAlt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 320px"
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-8 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span className="text-[#F87171] uppercase tracking-wider font-semibold">
+                          INE · Independent Study Track
+                        </span>
+                        <span className="text-[#525252]">/</span>
+                        <span className="text-[#A3A3A3]">
+                          {ecpptProjectMeta.fullCertificationName}
+                        </span>
+                      </div>
+
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5] tracking-tight">
+                        {ecpptProjectMeta.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#A3A3A3] font-sans leading-relaxed">
+                        {ecpptProjectMeta.introduction}
+                      </p>
+
+                      <div className="flex flex-wrap gap-6 py-2 border-y border-[#262626] font-mono text-xs">
+                        <div>
+                          <span className="text-[10px] text-[#737373] uppercase block">
+                            Modules Scoped
+                          </span>
+                          <span className="text-[#F5F5F5] font-semibold">
+                            {ecpptStats.totalModules} Modules
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-[#737373] uppercase block">
+                            Completed Rooms
+                          </span>
+                          <span className="text-[#F5F5F5] font-semibold">
+                            {ecpptStats.completedRooms} / {ecpptStats.totalRooms}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-[#737373] uppercase block">
+                            Track Status
+                          </span>
+                          <span className="text-[#F87171] font-semibold">
+                            Planned Workspace
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs">
+                        <Link
+                          href="/projects/ine/ecppt"
+                          className="inline-flex items-center gap-1.5 text-[#F87171] hover:underline font-medium"
+                        >
+                          <span>Open eCPPT Workspace</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                        <Link
+                          href="/projects/ine"
+                          className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
+                        >
+                          <span>All INE Tracks (eJPT · eWPT · eCPPT)</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </section>

@@ -137,7 +137,15 @@ export default function EJPTProjectPage() {
             className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#A3A3A3] hover:text-[#34D399] hover:border-[#34D399]/40 transition-colors"
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Sister Project: INE – eWPT Labs</span>
+            <span>INE – eWPT Labs</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+          <Link
+            href="/projects/ine/ecppt"
+            className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#A3A3A3] hover:text-[#F87171] hover:border-[#EF4444]/40 transition-colors"
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>INE – eCPPT Prep</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
@@ -363,13 +371,29 @@ export default function EJPTProjectPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Featured Projects</span>
         </Link>
-        <Link
-          href="/projects/ine-ewpt"
-          className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline"
-        >
-          <span>Explore Sister Project: INE – eWPT Labs</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/projects/ine"
+            className="hover:text-[#F5F5F5] transition-colors"
+          >
+            INE Tracks Hub
+          </Link>
+          <span className="text-[#333]">·</span>
+          <Link
+            href="/projects/ine-ewpt"
+            className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline"
+          >
+            <span>INE – eWPT Labs</span>
+          </Link>
+          <span className="text-[#333]">·</span>
+          <Link
+            href="/projects/ine/ecppt"
+            className="inline-flex items-center gap-1.5 text-[#F87171] hover:underline"
+          >
+            <span>INE – eCPPT Workspace</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </footer>
     </div>
   );

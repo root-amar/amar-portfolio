@@ -112,7 +112,15 @@ export default function EWPTProjectPage() {
             className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#A3A3A3] hover:text-[#34D399] hover:border-[#34D399]/40 transition-colors"
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Sister Project: INE – eJPT v2 Labs</span>
+            <span>INE – eJPT v2 Labs</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+          <Link
+            href="/projects/ine/ecppt"
+            className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#121212] px-4 py-2 text-[#A3A3A3] hover:text-[#F87171] hover:border-[#EF4444]/40 transition-colors"
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>INE – eCPPT Prep</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
@@ -474,8 +482,16 @@ export default function EWPTProjectPage() {
           <span>Back to Featured Projects</span>
         </Link>
         <div className="flex items-center gap-4">
+          <Link href="/projects/ine" className="hover:text-[#F5F5F5] transition-colors">
+            INE Hub
+          </Link>
+          <span className="text-[#333]">·</span>
           <Link href="/projects/ine-ejpt" className="text-[#34D399] hover:underline transition-colors">
             INE – eJPT v2 Track
+          </Link>
+          <span className="text-[#333]">·</span>
+          <Link href="/projects/ine/ecppt" className="text-[#F87171] hover:underline transition-colors">
+            INE – eCPPT Prep
           </Link>
           <span className="text-[#333]">·</span>
           <Link href="/labs" className="hover:text-[#F5F5F5] transition-colors">
