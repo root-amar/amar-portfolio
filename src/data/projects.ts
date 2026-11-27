@@ -129,7 +129,9 @@ export const featuredProjects: Project[] = [
     description:
       "A food delivery web application featuring a landing page, category browsing, menu listings, item detail views, and a checkout interface, backed by a PHP MySQLi connection and a MySQL schema (foodhub) for menu items.",
     tags: ["HTML5", "CSS3", "PHP", "MySQL", "MySQLi", "XAMPP"],
-    coverImage: "/window.svg",
+    coverImage: "/image/fresh-bite-logo.png",
+    screenshot: "/image/fresh-bite-logo.png",
+    logoImage: "/image/fresh-bite-logo.png",
     imageBg: "bg-[#090909]",
     links: {
       primaryText: "View GitHub Repository",
