@@ -6,6 +6,39 @@ const ewptStats = getEWPTStats();
 
 export const featuredProjects: Project[] = [
   {
+    id: "attack-path-visualizer",
+    title: "Attack Path Visualizer",
+    subtitle: "Built by 0XAMAR · Network Discovery & Attack Surface Analysis",
+    platform: "0XAMAR",
+    stats: [
+      { label: "Architecture", value: "100% Client-Side" },
+      { label: "Input Format", value: "Nmap XML (-oX)" },
+      { label: "Stack", value: "Next.js · React Flow" },
+    ],
+    description:
+      "A client-side network discovery and attack surface analysis application that transforms Nmap XML scan results into interactive network visualizations and evidence-based security assessments.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "React Flow",
+      "Vitest",
+      "fast-xml-parser",
+    ],
+    coverImage: "/image/logo.png",
+    screenshot: "/image/logo.png",
+    logoImage: "/image/logo.png",
+    imageBg: "bg-[#090909]",
+    links: {
+      primaryText: "View Project Details",
+      primaryHref: "/projects/attack-path-visualizer",
+      secondaryText: "Live Demo",
+      secondaryHref: "https://attack-path-visualizer-steel.vercel.app/",
+      repoHref: "https://github.com/root-amar/attack-path-visualizer",
+    },
+  },
+  {
     id: "ine-ejpt",
     title: "INE — eJPT v2 Labs",
     subtitle: "eLearnSecurity Junior Penetration Tester (PTS) Track",

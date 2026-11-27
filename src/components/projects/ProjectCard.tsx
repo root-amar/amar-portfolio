@@ -133,15 +133,26 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
-            {project.links.secondaryHref && (
-              <Link
-                href={project.links.secondaryHref}
-                className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
-              >
-                <span>{project.links.secondaryText}</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            )}
+            {project.links.secondaryHref &&
+              (project.links.secondaryHref.startsWith("http") ? (
+                <a
+                  href={project.links.secondaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
+                >
+                  <span>{project.links.secondaryText}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              ) : (
+                <Link
+                  href={project.links.secondaryHref}
+                  className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
+                >
+                  <span>{project.links.secondaryText}</span>
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              ))}
 
             {project.links.repoHref && (
               <a
