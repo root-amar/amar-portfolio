@@ -116,4 +116,26 @@ export const featuredProjects: Project[] = [
 
   // Centralized, unified TryHackMe Parent Project (Groups all rooms)
   getTryHackMeProject(),
+  {
+    id: "fresh-bite",
+    title: "Fresh Bite",
+    subtitle: "Food Delivery Website",
+    platform: "College Project",
+    stats: [
+      { label: "Frontend", value: "HTML · CSS" },
+      { label: "Backend", value: "PHP · MySQLi" },
+      { label: "Database", value: "MySQL (foodhub)" },
+    ],
+    description:
+      "A food delivery web application featuring a landing page, category browsing, menu listings, item detail views, and a checkout interface, backed by a PHP MySQLi connection and a MySQL schema (foodhub) for menu items.",
+    tags: ["HTML5", "CSS3", "PHP", "MySQL", "MySQLi", "XAMPP"],
+    coverImage: "/window.svg",
+    imageBg: "bg-[#090909]",
+    links: {
+      primaryText: "View GitHub Repository",
+      primaryHref: "https://github.com/root-amar/college-project",
+      secondaryText: "Watch Demo Video",
+      secondaryHref: "https://github.com/root-amar/college-project/blob/master/video/demo.mp4",
+    },
+  },
 ];

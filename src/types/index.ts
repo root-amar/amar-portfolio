@@ -10,7 +10,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  platform: "INE" | "Pentest Garage" | "TryHackMe" | "0XAMAR";
+  platform: "INE" | "Pentest Garage" | "TryHackMe" | "0XAMAR" | "College Project";
   stats: {
     label: string;
     value: string;
