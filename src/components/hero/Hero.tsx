@@ -27,10 +27,13 @@ export function Hero() {
           {/* Narrative Paragraphs */}
           <div className="space-y-4 max-w-2xl text-base sm:text-lg text-[#A3A3A3] font-sans leading-relaxed">
             <p className="text-[#F5F5F5] font-normal leading-relaxed text-lg sm:text-xl">
-              I explore vulnerabilities, solve security challenges, and document what I learn through practical penetration testing.
+              I investigate application and system vulnerabilities through hands-on security testing, controlled exploitation, and technical analysis.
             </p>
             <p className="text-sm sm:text-base text-[#888888] leading-relaxed">
-              My work focuses on offensive security across authentic environments: web application vulnerability analysis (SSTI to RCE, IDOR, SQL injection), Linux internals and privilege escalation, network service exploitation, and quantitative risk scoring using MITRE ATT&amp;CK® Enterprise and CVSS v3.1.
+              My work spans web application security, Linux privilege escalation, network service enumeration, and emerging areas of application security. I focus on understanding why vulnerabilities occur, validating their impact in authorized environments, and documenting reproducible findings with practical remediation guidance.
+            </p>
+            <p className="text-sm sm:text-base text-[#888888] leading-relaxed">
+              Where relevant, I map observed techniques to MITRE ATT&amp;CK® Enterprise and assess vulnerability severity using CVSS v3.1.
             </p>
           </div>
 

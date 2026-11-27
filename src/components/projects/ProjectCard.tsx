@@ -43,7 +43,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 alt={`${project.title} project image`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-                className="object-contain"
+                className={`object-contain ${imageSource.endsWith(".svg") ? "p-16" : ""}`}
                 priority={index === 0}
               />
             </div>
@@ -125,13 +125,25 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
 
           {/* Action Links: Relevant Write-up / Labs + Source Repository */}
           <div className="pt-3 flex flex-wrap items-center gap-4 font-mono text-xs">
-            <Link
-              href={project.links.primaryHref}
-              className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline font-medium"
-            >
-              <span>{project.links.primaryText}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            {project.links.primaryHref.startsWith("http") ? (
+              <a
+                href={project.links.primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline font-medium"
+              >
+                <span>{project.links.primaryText}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ) : (
+              <Link
+                href={project.links.primaryHref}
+                className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline font-medium"
+              >
+                <span>{project.links.primaryText}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
 
             {project.links.secondaryHref &&
               (project.links.secondaryHref.startsWith("http") ? (

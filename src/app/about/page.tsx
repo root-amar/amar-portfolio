@@ -243,37 +243,37 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
           <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
-              Web Application Pentesting
+              Web Application Security
             </span>
             <p className="text-[#A3A3A3] font-sans text-xs leading-relaxed">
-              Template injection (Nunjucks/Jinja2), Insecure Direct Object References (IDOR), SQL injection, and validation bypasses.
+              SSTI, IDOR, SQL injection, authentication vulnerabilities, access-control testing and application security analysis.
             </p>
           </div>
 
           <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
-              Linux Systems &amp; PrivEsc
+              Linux Security
             </span>
             <p className="text-[#A3A3A3] font-sans text-xs leading-relaxed">
-              Sudoers misconfigurations, cron job hijacking, SUID binary hijacking, Vim swap forensics, and stream manipulation.
+              Linux internals, file permissions, sudo misconfigurations, SUID/SGID and privilege escalation.
             </p>
           </div>
 
           <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
-              Network Service Enumeration
+              Network Security
             </span>
             <p className="text-[#A3A3A3] font-sans text-xs leading-relaxed">
-              Nmap NSE scripting, SMB protocol auditing, Squid proxy configuration analysis, and SSH credential testing.
+              Network reconnaissance, service enumeration, protocol analysis and authorized network exploitation.
             </p>
           </div>
 
           <div className="rounded-lg border border-[#262626] bg-[#121212]/70 p-4 space-y-2">
             <span className="text-[#34D399] font-semibold block">
-              Offensive AI &amp; LLM Security
+              Security Research
             </span>
             <p className="text-[#A3A3A3] font-sans text-xs leading-relaxed">
-              System prompt leakage, guardrail override techniques, and WebSocket packet interception for prompt manipulation.
+              Vulnerability investigation, reproducible testing, technical documentation, risk assessment and remediation.
             </p>
           </div>
         </div>
