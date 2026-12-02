@@ -235,6 +235,20 @@ export const allLabs: LabItem[] = [
     techniques: ["Robots & Sitemap Recon", "Nikto Scanning", "Backup File Extraction", "Offline JS Mirroring", "DNS AXFR Zone Transfer"],
   },
 
+  // --- INE eCPPT Track ---
+  {
+    id: "ine-ecppt-powershell-ctf-1",
+    name: "PowerShell for Penetration Testers CTF 1",
+    platform: "INE",
+    trackOrCategory: "eCPPT — PowerShell for Pentesters",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "4 / 4 Flags",
+    date: "2026-12",
+    writeupSlug: "ine-powershell-for-pentesters-ctf-1",
+    techniques: ["Anonymous SMB Enumeration", "Evil-WinRM", "Metasploit Web Delivery", "SOCKS5 & Proxychains Pivoting", "ASPX Web Shell"],
+  },
+
   // --- Pentest Garage Challenges ---
   {
     id: "pg-templates",

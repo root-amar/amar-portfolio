@@ -760,6 +760,12 @@ export const ecpptRooms: ECPPTModuleRoomSeed[] = [
         type: "writeup",
         note: "SSH dynamic SOCKS pivoting (-D 1080) with Proxychains against internal SMB target.",
       },
+      {
+        label: "PowerShell for Penetration Testers CTF 1",
+        href: "/writeups/ine-powershell-for-pentesters-ctf-1",
+        type: "writeup",
+        note: "Evil-WinRM, Metasploit Web Delivery Meterpreter, SOCKS5/Proxychains pivot, and IIS ASPX web shell.",
+      },
     ],
   },
   {
