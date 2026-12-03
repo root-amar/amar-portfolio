@@ -972,3 +972,83 @@ export function getECPPTToolsUsed(rooms: ECPPTRoom[] = ecpptRooms): string[] {
   active.forEach((r) => r.toolsUsed.forEach((t) => tools.add(t)));
   return Array.from(tools);
 }
+
+export interface ECPPTPowerShellTopic {
+  title: string;
+  detail: string;
+}
+
+export interface ECPPTPowerShellWalkthrough {
+  title: string;
+  targets: string;
+  summary: string;
+  tools: string[];
+  portfolioHref: string;
+  githubFileUrl: string;
+  githubFolderUrl: string;
+}
+
+export const ecpptPowerShellSection: {
+  title: string;
+  subtitle: string;
+  description: string;
+  githubFolderUrl: string;
+  topics: ECPPTPowerShellTopic[];
+  walkthroughs: ECPPTPowerShellWalkthrough[];
+} = {
+  title: "PowerShell for Pentesters",
+  subtitle: "eCPPT Learning Material · GitHub: eCPPT/powershell for pentester",
+  description:
+    "Hands-on Windows enumeration, WinRM remote PowerShell access, Metasploit Web Delivery stagers, SOCKS5/Proxychains pivoting, and IIS ASPX web shell methodology documented from the INE Skill Check lab.",
+  githubFolderUrl:
+    "https://github.com/root-amar/INE/tree/main/eCPPT/powershell%20for%20pentester",
+  topics: [
+    {
+      title: "SMB Enumeration & Credential Discovery",
+      detail:
+        "Full TCP port scanning with Nmap, anonymous SMB login via auxiliary/scanner/smb/smb_login, and inspecting exposed PowerShell service scripts (start-service.ps1).",
+    },
+    {
+      title: "WinRM & Evil-WinRM Remote PowerShell",
+      detail:
+        "Validating WinRM authentication on TCP/5985 with CrackMapExec and establishing an interactive PowerShell session using Evil-WinRM.",
+    },
+    {
+      title: "Metasploit Web Delivery & Meterpreter",
+      detail:
+        "Staging exploit/multi/script/web_delivery (target 2 PSH) over eth1 to execute an encoded PowerShell payload and establish a Meterpreter session.",
+    },
+    {
+      title: "SOCKS5 Proxy & Proxychains Pivoting",
+      detail:
+        "Running auxiliary/server/socks_proxy, configuring /etc/proxychains4.conf and Firefox SOCKS5, and enumerating internal SMB shares (smbmap / smbclient) on web.prod.local.",
+    },
+    {
+      title: "Writable IIS Web Root & ASPX Web Shell",
+      detail:
+        "Identifying READ, WRITE permissions on //web.prod.local/wwwroot, uploading cmdasp.aspx, and executing commands over HTTP through the SOCKS5 pivot.",
+    },
+  ],
+  walkthroughs: [
+    {
+      title: "PowerShell for Penetration Testers — CTF 1",
+      targets: "server.prod.local · web.prod.local",
+      summary:
+        "Four-task sequential lab covering anonymous SMB access on server.prod.local, credential extraction from start-service.ps1, Evil-WinRM access, Meterpreter SOCKS5 pivoting, and IIS RCE via cmdasp.aspx on web.prod.local.",
+      tools: [
+        "Nmap",
+        "Metasploit",
+        "CrackMapExec",
+        "Evil-WinRM",
+        "Proxychains",
+        "SMBMap",
+        "smbclient",
+      ],
+      portfolioHref: "/writeups/ine-powershell-for-pentesters-ctf-1",
+      githubFileUrl:
+        "https://github.com/root-amar/INE/blob/main/eCPPT/powershell%20for%20pentester/README.md",
+      githubFolderUrl:
+        "https://github.com/root-amar/INE/tree/main/eCPPT/powershell%20for%20pentester",
+    },
+  ],
+};

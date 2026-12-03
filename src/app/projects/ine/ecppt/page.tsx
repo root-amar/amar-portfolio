@@ -7,6 +7,7 @@ import {
   ecpptCurriculumObjectives,
   ecpptModules,
   ecpptRooms,
+  ecpptPowerShellSection,
   getECPPTStats,
   getRecentlyUpdatedECPPTRooms,
 } from "@/data/projects/ine-ecppt";
@@ -311,6 +312,111 @@ export default function ECPPTProjectPage() {
         </div>
 
         <ECPPTModuleBrowser modules={ecpptModules} rooms={ecpptRooms} />
+      </section>
+
+      {/* 3b. PowerShell for Pentesters (GitHub eCPPT/powershell for pentester) */}
+      <section id="powershell-for-pentesters" className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#262626] pb-3">
+          <div className="space-y-1">
+            <span className="text-xs font-mono text-[#F87171] uppercase tracking-wider">
+              {ecpptPowerShellSection.subtitle}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
+              {ecpptPowerShellSection.title}
+            </h2>
+          </div>
+          <a
+            href={ecpptPowerShellSection.githubFolderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A3A3A3] hover:text-[#F87171] transition-colors"
+          >
+            <GithubIcon className="h-3.5 w-3.5" />
+            <span>Open GitHub Folder</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+
+        <p className="text-sm text-[#A3A3A3] font-sans leading-relaxed max-w-3xl">
+          {ecpptPowerShellSection.description}
+        </p>
+
+        {/* Topics Covered */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {ecpptPowerShellSection.topics.map((topic) => (
+            <div
+              key={topic.title}
+              className="rounded-lg border border-[#262626] bg-[#121212]/60 p-4 space-y-2"
+            >
+              <h3 className="text-sm font-mono font-semibold text-[#F5F5F5]">
+                {topic.title}
+              </h3>
+              <p className="text-xs text-[#A3A3A3] font-sans leading-relaxed">
+                {topic.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Walkthroughs */}
+        <div className="space-y-4">
+          <h3 className="text-sm font-mono uppercase tracking-wider text-[#A3A3A3]">
+            Documented Walkthroughs
+          </h3>
+          <div className="grid grid-cols-1 gap-4">
+            {ecpptPowerShellSection.walkthroughs.map((item) => (
+              <div
+                key={item.portfolioHref}
+                className="rounded-lg border border-[#262626] bg-[#121212]/70 p-5 sm:p-6 space-y-4 hover:border-[#EF4444]/40 transition-colors"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono text-[#F87171] uppercase tracking-wider block">
+                      {item.targets}
+                    </span>
+                    <h4 className="text-lg font-bold text-[#F5F5F5]">
+                      {item.title}
+                    </h4>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs shrink-0">
+                    <Link
+                      href={item.portfolioHref}
+                      className="inline-flex items-center gap-1.5 rounded bg-[#F5F5F5] text-[#090909] px-3.5 py-1.5 font-medium hover:bg-[#EF4444] hover:text-[#F5F5F5] transition-colors"
+                    >
+                      <span>Read Walkthrough</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <a
+                      href={item.githubFileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded border border-[#262626] bg-[#0c0c0c] px-3.5 py-1.5 text-[#F5F5F5] hover:border-[#EF4444]/40 hover:text-[#F87171] transition-colors"
+                    >
+                      <GithubIcon className="h-3.5 w-3.5" />
+                      <span>GitHub README</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#A3A3A3] font-sans leading-relaxed">
+                  {item.summary}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {item.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded bg-[#171717] border border-[#262626] px-2 py-0.5 text-[11px] font-mono text-[#A3A3A3]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 4. Recently Updated Labs */}
