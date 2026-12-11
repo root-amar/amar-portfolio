@@ -432,6 +432,12 @@ export const ecpptRooms: ECPPTModuleRoomSeed[] = [
         type: "writeup",
         note: "LFI path traversal, directory fuzzing, and SQLi auth bypass.",
       },
+      {
+        label: "eCPPT Web Application Penetration Testing CTF 1",
+        href: "/writeups/ine-ecppt-web-app-pentesting-ctf-1",
+        type: "writeup",
+        note: "robots.txt, sitemap.xml, arbitrary file read (/view_file), and Gobuster enumeration.",
+      },
     ],
   },
   {
@@ -765,6 +771,12 @@ export const ecpptRooms: ECPPTModuleRoomSeed[] = [
         href: "/writeups/ine-powershell-for-pentesters-ctf-1",
         type: "writeup",
         note: "Evil-WinRM, Metasploit Web Delivery Meterpreter, SOCKS5/Proxychains pivot, and IIS ASPX web shell.",
+      },
+      {
+        label: "eCPPT Client-Side Attacks CTF 1",
+        href: "/writeups/ine-ecppt-client-side-attacks-ctf-1",
+        type: "writeup",
+        note: "HTA phishing, Metasploit route/portfwd pivoting, Rejetto HFS CVE-2024-23692, and PrintSpooler SYSTEM.",
       },
     ],
   },

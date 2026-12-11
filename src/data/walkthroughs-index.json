@@ -4476,5 +4476,190 @@
       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
     },
     "searchBody": "INE PowerShell for Penetration Testers CTF 1 server.prod.local web.prod.local nmap smb_login Utilities start-service.ps1 Evil-WinRM WinRM web_delivery Meterpreter socks_proxy proxychains smbmap smbclient wwwroot cmdasp.aspx IIS ASPX web shell pivoting SOCKS5"
+  },
+  {
+    "slug": "ine-ecppt-web-app-pentesting-ctf-1",
+    "title": "eCPPT Web Application Penetration Testing — CTF 1 Walkthrough",
+    "platform": "INE",
+    "category": "eCPPT — Web Application Penetration Testing",
+    "difficulty": "Easy",
+    "targetOS": "Linux",
+    "targetIP": "target.ine.local (192.87.60.3)",
+    "date": "11 December 2026",
+    "flagsCaptured": "5 / 5",
+    "summary": "Web reconnaissance and file disclosure assessment against http://target.ine.local (Gunicorn/Flask), covering robots.txt and sitemap.xml enumeration, arbitrary local file read via /view_file?file=, Gobuster directory discovery (/special), and /etc/passwd disclosure.",
+    "githubFileUrl": "https://github.com/root-amar/INE/blob/main/eCPPT/Web Application Penetration Testing/README.md",
+    "repoName": "INE",
+    "headings": [
+      {
+        "level": 2,
+        "title": "1. Lab Overview & Attack Chain",
+        "id": "1-lab-overview-attack-chain"
+      },
+      {
+        "level": 2,
+        "title": "2. Initial Reconnaissance (nmap & curl)",
+        "id": "2-initial-reconnaissance-nmap-curl"
+      },
+      {
+        "level": 2,
+        "title": "3. Task 1 — robots.txt Investigation",
+        "id": "3-task-1-robots-txt-investigation"
+      },
+      {
+        "level": 2,
+        "title": "4. Task 2 — Sitemap Enumeration (/sitemap.xml)",
+        "id": "4-task-2-sitemap-enumeration-sitemap-xml"
+      },
+      {
+        "level": 2,
+        "title": "5. Task 3 — Arbitrary File Disclosure via /view_file?file=",
+        "id": "5-task-3-arbitrary-file-disclosure-via-view-file-file"
+      },
+      {
+        "level": 2,
+        "title": "6. Task 4 — Directory Enumeration (gobuster) & /special",
+        "id": "6-task-4-directory-enumeration-gobuster-special"
+      },
+      {
+        "level": 2,
+        "title": "7. Task 5 — System File & Process Metadata Disclosure (/etc/passwd)",
+        "id": "7-task-5-system-file-process-metadata-disclosure-etc-passwd"
+      },
+      {
+        "level": 2,
+        "title": "8. Remediation & Defensive Hardening",
+        "id": "8-remediation-defensive-hardening"
+      },
+      {
+        "level": 2,
+        "title": "9. Key Takeaways & Flags Summary",
+        "id": "9-key-takeaways-flags-summary"
+      }
+    ],
+    "mitreAttack": [
+      {
+        "tactic": "Reconnaissance",
+        "techniqueId": "T1595.002",
+        "techniqueName": "Active Scanning: Vulnerability Scanning"
+      },
+      {
+        "tactic": "Discovery",
+        "techniqueId": "T1083",
+        "techniqueName": "File and Directory Discovery"
+      },
+      {
+        "tactic": "Initial Access",
+        "techniqueId": "T1190",
+        "techniqueName": "Exploit Public-Facing Application"
+      },
+      {
+        "tactic": "Collection",
+        "techniqueId": "T1005",
+        "techniqueName": "Data from Local System"
+      }
+    ],
+    "cvss": {
+      "finding": "Arbitrary Local File Read (/view_file?file=)",
+      "severity": "High",
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    "searchBody": "INE eCPPT Web Application Penetration Testing CTF 1 target.ine.local 192.87.60.3 gunicorn nmap curl robots.txt sitemap.xml view_file secret.txt gobuster special /etc/passwd arbitrary file read LFI"
+  },
+  {
+    "slug": "ine-ecppt-client-side-attacks-ctf-1",
+    "title": "eCPPT Client-Side Attacks — CTF 1 Walkthrough",
+    "platform": "INE",
+    "category": "eCPPT — Client-Side Attacks",
+    "difficulty": "Medium",
+    "targetOS": "Windows / Linux",
+    "targetIP": "fintech.com / web.prod.local",
+    "date": "09 December 2026",
+    "flagsCaptured": "4 / 4",
+    "summary": "End-to-end client-side exploitation and pivoting assessment covering .env credential exposure on fintech.com, HTA phishing via sendemail (msfvenom hta-psh), Metasploit route/portfwd pivoting, Rejetto HFS 2.3m RCE (CVE-2024-23692), and PrintSpooler Named Pipe Impersonation to NT AUTHORITY\\SYSTEM.",
+    "githubFileUrl": "https://github.com/root-amar/INE/blob/main/eCPPT/Client-Side Attacks/Client-Side Attacks CTF 1/README.md",
+    "repoName": "INE",
+    "headings": [
+      {
+        "level": 2,
+        "title": "1. Lab Overview & Attack Chain",
+        "id": "1-lab-overview-attack-chain"
+      },
+      {
+        "level": 2,
+        "title": "2. Task 1 — Identify an Exposed Internal Email Address on fintech.com",
+        "id": "2-task-1-identify-an-exposed-internal-email-address-on-fintech-com"
+      },
+      {
+        "level": 2,
+        "title": "3. Task 2 — Phishing Attachment (shell.hta) & Victim Reverse Shell",
+        "id": "3-task-2-phishing-attachment-shell-hta-victim-reverse-shell"
+      },
+      {
+        "level": 2,
+        "title": "4. Task 3 — Pivot & Exploit Rejetto HFS 2.3m on web.prod.local",
+        "id": "4-task-3-pivot-exploit-rejetto-hfs-2-3m-on-web-prod-local"
+      },
+      {
+        "level": 2,
+        "title": "5. Task 4 — Privilege Escalation to NT AUTHORITY\\SYSTEM on web.prod.local",
+        "id": "5-task-4-privilege-escalation-to-nt-authority-system-on-web-prod-local"
+      },
+      {
+        "level": 2,
+        "title": "6. Troubleshooting & eCPPT Field Reference",
+        "id": "6-troubleshooting-ecppt-field-reference"
+      },
+      {
+        "level": 2,
+        "title": "7. Remediation & Defensive Hardening",
+        "id": "7-remediation-defensive-hardening"
+      },
+      {
+        "level": 2,
+        "title": "8. Key Takeaways & Flags Summary",
+        "id": "8-key-takeaways-flags-summary"
+      }
+    ],
+    "mitreAttack": [
+      {
+        "tactic": "Reconnaissance",
+        "techniqueId": "T1595.002",
+        "techniqueName": "Active Scanning: Vulnerability Scanning"
+      },
+      {
+        "tactic": "Initial Access",
+        "techniqueId": "T1566.001",
+        "techniqueName": "Phishing: Spearphishing Attachment"
+      },
+      {
+        "tactic": "Execution",
+        "techniqueId": "T1218.005",
+        "techniqueName": "System Binary Proxy Execution: Mshta"
+      },
+      {
+        "tactic": "Command & Control",
+        "techniqueId": "T1090.001",
+        "techniqueName": "Proxy: Internal Proxy"
+      },
+      {
+        "tactic": "Execution",
+        "techniqueId": "T1190",
+        "techniqueName": "Exploit Public-Facing Application"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "techniqueId": "T1134.001",
+        "techniqueName": "Access Token Manipulation: Token Impersonation"
+      }
+    ],
+    "cvss": {
+      "finding": "Unauthenticated RCE in Rejetto HFS 2.3m (CVE-2024-23692)",
+      "severity": "Critical",
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    "searchBody": "INE eCPPT Client-Side Attacks CTF 1 fintech.com nikto .env mail.server.local sendemail shell.hta msfvenom hta-psh meterpreter route add portfwd Rejetto HFS 2.3m CVE-2024-23692 bind_tcp getsystem SeImpersonatePrivilege PrintSpooler"
   }
 ]

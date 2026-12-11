@@ -248,6 +248,30 @@ export const allLabs: LabItem[] = [
     writeupSlug: "ine-powershell-for-pentesters-ctf-1",
     techniques: ["Anonymous SMB Enumeration", "Evil-WinRM", "Metasploit Web Delivery", "SOCKS5 & Proxychains Pivoting", "ASPX Web Shell"],
   },
+  {
+    id: "ine-ecppt-web-app-ctf-1",
+    name: "eCPPT Web Application Penetration Testing CTF 1",
+    platform: "INE",
+    trackOrCategory: "eCPPT — Web Application Penetration Testing",
+    difficulty: "Easy",
+    status: "Completed",
+    flagsOrPoints: "5 / 5 Flags",
+    date: "2026-12",
+    writeupSlug: "ine-ecppt-web-app-pentesting-ctf-1",
+    techniques: ["robots.txt & Sitemap Recon", "Arbitrary File Read", "Gobuster Enumeration", "/etc/passwd Disclosure"],
+  },
+  {
+    id: "ine-ecppt-client-side-ctf-1",
+    name: "eCPPT Client-Side Attacks CTF 1",
+    platform: "INE",
+    trackOrCategory: "eCPPT — Client-Side Attacks",
+    difficulty: "Medium",
+    status: "Completed",
+    flagsOrPoints: "4 / 4 Flags",
+    date: "2026-12",
+    writeupSlug: "ine-ecppt-client-side-attacks-ctf-1",
+    techniques: [".env Disclosure", "HTA Phishing (sendemail)", "Metasploit Pivoting", "Rejetto HFS CVE-2024-23692", "Token Impersonation"],
+  },
 
   // --- Pentest Garage Challenges ---
   {
