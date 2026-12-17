@@ -1,11 +1,14 @@
 import { LabTracker } from "@/components/labs/LabTracker";
 import { allLabs, getCentralizedStats } from "@/data/labs";
 import { Shield } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Lab Tracker — Amar P.",
-  description: "Comprehensive tracker of completed cybersecurity labs, CTF challenges, and certification milestones.",
-};
+  description:
+    "Comprehensive tracker of completed cybersecurity labs, CTF challenges, and certification milestones across INE, TryHackMe, and Pentest Garage.",
+  path: "/labs",
+});
 
 export default function LabsPage() {
   const stats = getCentralizedStats();

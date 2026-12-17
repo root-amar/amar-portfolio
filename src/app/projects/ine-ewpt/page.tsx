@@ -17,12 +17,14 @@ import { ProjectEvidenceGallery } from "@/components/projects/ProjectEvidenceGal
 import { ProjectObjectives } from "@/components/projects/ProjectObjectives";
 import { ProjectRelatedContent } from "@/components/projects/ProjectRelatedContent";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "INE – eWPT Labs — Web Application Penetration Testing — Amar P.",
   description:
     "Practical web application penetration testing workspace documenting hands-on labs, vulnerability analysis, and exploitation techniques across the INE eWPT certification path.",
-};
+  path: "/projects/ine-ewpt",
+});
 
 const ewptPhases = [
   {

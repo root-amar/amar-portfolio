@@ -3,12 +3,14 @@ import { FileText } from "lucide-react";
 import { WriteupLibrary } from "@/components/writeups/WriteupLibrary";
 import walkthroughsData from "@/data/walkthroughs-index.json";
 import { WalkthroughItem } from "@/types";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Write-ups & Walkthroughs — Amar P.",
   description:
     "Comprehensive, reproducible penetration testing write-ups, vulnerability analyses, and proof-of-concept exploits across INE, Pentest Garage, and TryHackMe by Amar P.",
-};
+  path: "/writeups",
+});
 
 const allWalkthroughs: WalkthroughItem[] = walkthroughsData as WalkthroughItem[];
 

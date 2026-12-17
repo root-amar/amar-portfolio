@@ -1,11 +1,14 @@
 import { KnowledgeView } from "@/components/knowledge/KnowledgeView";
 import { knowledgeItems } from "@/data/knowledge";
 import { BookOpen } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Knowledge Base — Amar P.",
-  description: "Technical reference, practical checklists, and offensive security runbooks by Amar P.",
-};
+  description:
+    "Technical reference, practical checklists, and offensive security runbooks covering web exploitation, Linux privilege escalation, and network enumeration by Amar P.",
+  path: "/knowledge",
+});
 
 export default function KnowledgePage() {
   return (

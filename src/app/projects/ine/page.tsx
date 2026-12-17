@@ -17,12 +17,14 @@ import { ProjectEvidenceGallery } from "@/components/projects/ProjectEvidenceGal
 import { ProjectObjectives } from "@/components/projects/ProjectObjectives";
 import { ProjectRelatedContent } from "@/components/projects/ProjectRelatedContent";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "INE Security Tracks — eJPT v2, eWPT & eCPPT — Amar P.",
   description:
-    "Unified INE cybersecurity learning tracks overview covering eJPT v2, eWPT, and independent eCPPT preparation.",
-};
+    "Unified INE cybersecurity learning tracks overview covering eJPT v2, eWPT, and independent eCPPT preparation by Amar P.",
+  path: "/projects/ine",
+});
 
 export default function INEOverviewPage() {
   const ejptLabs = allLabs.filter(

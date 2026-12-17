@@ -22,12 +22,14 @@ import {
   Layers,
   Shield,
 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "INE — eCPPT Penetration Testing Workspace — Amar P.",
   description:
     "Independent practical learning and documentation space aligned with eLearnSecurity Certified Professional Penetration Tester (eCPPT) preparation.",
-};
+  path: "/projects/ine/ecppt",
+});
 
 function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (

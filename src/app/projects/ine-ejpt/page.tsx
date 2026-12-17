@@ -9,12 +9,14 @@ import { ProjectEvidenceGallery } from "@/components/projects/ProjectEvidenceGal
 import { ProjectObjectives } from "@/components/projects/ProjectObjectives";
 import { ProjectRelatedContent } from "@/components/projects/ProjectRelatedContent";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "INE – eJPT v2 Labs — Junior Penetration Tester Track — Amar P.",
   description:
     "Comprehensive hands-on penetration testing workspace documenting 15 completed labs and 64 captured flags across the INE eJPT v2 certification path.",
-};
+  path: "/projects/ine-ejpt",
+});
 
 const ejptTools = [
   "Nmap & NSE",

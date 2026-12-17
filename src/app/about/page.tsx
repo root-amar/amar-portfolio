@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   Shield,
   CheckCircle2,
@@ -26,10 +27,12 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "About — Amar P.",
-  description: "About Amar P., Penetration Tester & Security Researcher.",
-};
+  description:
+    "About Amar P. (root-amar / 0XAMAR), Penetration Tester & Security Researcher — education, technical tool stack, and security research focus.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   const techStack = [

@@ -2,12 +2,14 @@ import { Metadata } from "next";
 import { allEvidence, getEvidenceStats } from "@/data/evidence";
 import { EvidenceVaultView } from "@/components/evidence/EvidenceVaultView";
 import { Shield } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Evidence Vault — Amar P.",
   description:
-    "A verifiable cybersecurity evidence vault archiving 392 technical artifacts, terminal outputs, port scans, and exploitation proof-of-concepts by Amar P.",
-};
+    "A verifiable cybersecurity evidence vault archiving technical artifacts, terminal outputs, port scans, and exploitation proof-of-concepts by Amar P.",
+  path: "/evidence",
+});
 
 export default function EvidencePage() {
   const stats = getEvidenceStats();

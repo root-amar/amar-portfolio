@@ -15,6 +15,7 @@ import { WalkthroughItem } from "@/types";
 import { renderMarkdown } from "@/lib/markdown";
 import { TableOfContents } from "@/components/writeups/TableOfContents";
 import { CopyCodeManager } from "@/components/writeups/CopyCodeManager";
+import { AUTHOR_NAME, SITE_URL, buildPageMetadata } from "@/lib/seo";
 
 function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -48,10 +49,12 @@ export async function generateMetadata({ params }: PageProps) {
   const walkthrough = allWalkthroughs.find((w) => w.slug === slug);
   if (!walkthrough) return { title: "Walkthrough Not Found — Amar P." };
 
-  return {
+  return buildPageMetadata({
     title: `${walkthrough.title} — Amar P.`,
     description: walkthrough.summary,
-  };
+    path: `/writeups/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function WalkthroughDetailPage({ params }: PageProps) {
@@ -86,8 +89,45 @@ export default async function WalkthroughDetailPage({ params }: PageProps) {
     )
     .slice(0, 3);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: walkthrough.title,
+    description: walkthrough.summary,
+    url: `${SITE_URL}/writeups/${slug}`,
+    author: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    about: `${walkthrough.platform} — ${walkthrough.category}`,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Write-ups", item: `${SITE_URL}/writeups` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: walkthrough.title,
+        item: `${SITE_URL}/writeups/${slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <CopyCodeManager />
 
       {/* Top Compact Navigation */}

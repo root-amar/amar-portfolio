@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amar P. — Cybersecurity Portfolio (`amar-portfolio`)
 
-## Getting Started
+Personal cybersecurity portfolio and technical write-up archive for **Amar P. (`0XAMAR`) — Penetration Tester & Security Researcher**, deployed at [https://root-amar.vercel.app/](https://root-amar.vercel.app/).
 
-First, run the development server:
+---
+
+## Overview
+
+This Next.js App Router application documents hands-on penetration testing labs, vulnerability research, technical walkthroughs, and independent security engineering tools across:
+
+- **INE Security (`eJPT v2`, `eWPT`, `eCPPT`):** Structured lab walkthroughs, network pivoting notes, and methodology documentation.
+- **TryHackMe:** Machine exploitation write-ups covering Active Directory, Linux privilege escalation, and service enumeration.
+- **Pentest Garage:** Web security (SSTI, IDOR, command injection), Linux internals, and offensive AI walkthroughs.
+- **Independent Tools:** [Attack Path Visualizer](https://attack-path-visualizer-steel.vercel.app/) (client-side Nmap XML topology and attack-surface analysis tool).
+- **Evidence Vault & Knowledge Base:** Cross-referenced technical notes, MITRE ATT&CK® Enterprise mappings, and CVSS v3.1 risk assessments.
+
+---
+
+## Technology Stack
+
+- **Framework:** Next.js 16 (App Router, Static Site Generation)
+- **Language:** TypeScript
+- **UI & Styling:** React 19, Tailwind CSS, Lucide Icons
+- **Markdown Rendering:** `marked` + `highlight.js`
+
+---
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build for production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Author & Related Repositories
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Portfolio:** [https://root-amar.vercel.app/](https://root-amar.vercel.app/)
+- **GitHub Profile:** [https://github.com/root-amar](https://github.com/root-amar)
+- **INE Labs & Walkthroughs:** [root-amar/INE](https://github.com/root-amar/INE)
+- **TryHackMe Walkthroughs:** [root-amar/tryhackme-walkthroughs](https://github.com/root-amar/tryhackme-walkthroughs)
+- **Pentest Garage Walkthroughs:** [root-amar/pentest-garage-walkthroughs](https://github.com/root-amar/pentest-garage-walkthroughs)
+- **Attack Path Visualizer:** [root-amar/attack-path-visualizer](https://github.com/root-amar/attack-path-visualizer)

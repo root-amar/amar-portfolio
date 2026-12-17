@@ -14,6 +14,7 @@ import { CopyCodeManager } from "@/components/writeups/CopyCodeManager";
 import { knowledgeItems } from "@/data/knowledge";
 import walkthroughsData from "@/data/walkthroughs-index.json";
 import { WalkthroughItem } from "@/types";
+import { AUTHOR_NAME, SITE_URL, buildPageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -35,10 +36,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Research Entry Not Found — Amar P." };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${entry.title} — Security Research Journal — Amar P.`,
     description: entry.description,
-  };
+    path: `/research/${slug}`,
+    type: "article",
+  });
 }
 
 function extractHeadings(markdown: string) {
@@ -96,8 +99,45 @@ export default async function ResearchDetailPage({ params }: PageProps) {
     }
   };
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: entry.title,
+    description: entry.description,
+    url: `${SITE_URL}/research/${slug}`,
+    author: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    about: entry.category,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Research Journal", item: `${SITE_URL}/research` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: entry.title,
+        item: `${SITE_URL}/research/${slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <CopyCodeManager />
 
       {/* Breadcrumb Navigation */}

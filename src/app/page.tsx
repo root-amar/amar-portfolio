@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/hero/Hero";
@@ -9,6 +10,13 @@ import { ecpptModules, ecpptProjectMeta, ecpptRooms, getECPPTStats } from "@/dat
 import walkthroughsData from "@/data/walkthroughs-index.json";
 import { knowledgeItems } from "@/data/knowledge";
 import { ArrowRight } from "lucide-react";
+import { SITE_DESCRIPTION, SITE_TITLE, buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export default function HomePage() {
   // Select top recent write-ups across all platforms for the editorial list (sorted newest first)

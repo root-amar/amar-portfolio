@@ -2,12 +2,14 @@ import { Metadata } from "next";
 import { getAllResearch } from "@/data/research";
 import { ResearchJournalView } from "@/components/research/ResearchJournalView";
 import { FlaskConical } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Security Research Journal — Amar P.",
   description:
     "An independent laboratory notebook documenting practical security experiments, protocol investigations, exploit development observations, and reverse engineering notes by Amar P.",
-};
+  path: "/research",
+});
 
 export default function ResearchPage() {
   const entries = getAllResearch();

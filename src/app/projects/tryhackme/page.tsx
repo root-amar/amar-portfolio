@@ -20,12 +20,14 @@ import {
   ExternalLink,
   CheckCircle2,
 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "TryHackMe — CTF & System Penetration Testing — Amar P.",
   description:
     "Comprehensive hands-on penetration testing workspace documenting completed rooms, vulnerability analyses, and privilege escalation methodologies across TryHackMe security labs by Amar P.",
-};
+  path: "/projects/tryhackme",
+});
 
 const thmPhases = [
   {
