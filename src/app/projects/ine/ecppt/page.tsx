@@ -22,6 +22,7 @@ import {
   Layers,
   Shield,
 } from "lucide-react";
+import { allEvidence } from "@/data/evidence";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -77,7 +78,7 @@ export default function ECPPTProjectPage() {
       type: "writeup" as const,
     },
     {
-      title: "Cybersecurity Evidence Vault (392 Verified Artifacts)",
+      title: `Cybersecurity Evidence Vault (${allEvidence.length} Verified Artifacts)`,
       category: "Evidence Vault",
       href: "/evidence",
       type: "research" as const,

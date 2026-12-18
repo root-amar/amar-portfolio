@@ -94,13 +94,13 @@ export const featuredProjects: Project[] = [
     subtitle: "Multi-Domain CTF Challenges & Systems Research",
     platform: "Pentest Garage",
     stats: [
-      { label: "Completed", value: "12 Challenges" },
-      { label: "Points Earned", value: "2,150 PTS" },
-      { label: "Domains", value: "Web, AI & Linux" },
+      { label: "Completed", value: "13 Challenges" },
+      { label: "Points Earned", value: "2,250 PTS" },
+      { label: "Domains", value: "Web, AI, Linux & Pwn" },
     ],
     description:
-      "Vulnerability root-cause analysis and proof-of-concept exploits covering SSTI, IDOR, command injection, nested archive analysis, and LLM safeguard bypasses.",
-    tags: ["OWASP Top 10", "Linux Internals", "SSTI to RCE", "Offensive AI", "Cron PrivEsc"],
+      "Vulnerability root-cause analysis and proof-of-concept exploits covering stack-based buffer overflows, SSTI, IDOR, command injection, nested archive analysis, and LLM safeguard bypasses.",
+    tags: ["OWASP Top 10", "Buffer Overflow", "Linux Internals", "SSTI to RCE", "Offensive AI", "Cron PrivEsc"],
     coverImage: "/image/pentest-garage.png",
     screenshot: "/image/pentest-garage.png",
     logoImage: "/images/logos/pentest-garage-ninja.png",

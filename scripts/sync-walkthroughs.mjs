@@ -43,6 +43,7 @@ const slugMap = {
 
   // Pentest Garage
   'pentest_garage/AI/AI Prompt Safeguard Level 1': 'pg-ai-prompt-safeguard-level-1',
+  'pentest_garage/Buffer Overflow/Easy_Overflow': 'pg-easy-overflow',
   'pentest_garage/Linux Basic/Hidden file': 'pg-hidden-file',
   'pentest_garage/Linux Beginner/Character Stream Translation': 'pg-character-stream-translation',
   'pentest_garage/Linux Hard/Level 45 - The Grand Capstone': 'pg-level-45-the-grand-capstone',
@@ -88,7 +89,8 @@ for (const root of walkRoots) {
           'eWPT/Web Application Pentesting Foundations/README.md',
           'eWPT/Web Application Penetration Testing/README.md',
           'Linux Beginner/README.md',
-          'Linux Intermediate/README.md'
+          'Linux Intermediate/README.md',
+          'Buffer Overflow/README.md'
         ].includes(rel);
         
         if (isRoot || isTemplate || isTrackOverview) {
@@ -151,6 +153,8 @@ for (const root of walkRoots) {
           category = 'Advanced Systems';
         } else if (walkDir.includes('AI')) {
           category = 'Offensive AI';
+        } else if (walkDir.includes('Buffer Overflow')) {
+          category = 'Buffer Overflow';
         } else if (platform === 'TryHackMe') {
           category = 'Machine Exploitation';
         }

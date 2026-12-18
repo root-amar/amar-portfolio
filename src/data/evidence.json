@@ -7630,5 +7630,124 @@
     "filePath": "/images/walkthroughs/ine-network-based-attacks-ctf-1/Screenshot 2026-11-18 130255.png",
     "relatedWalkthroughUrl": "/writeups/ine-network-based-attacks-ctf-1",
     "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-01",
+    "title": "Easy_Overflow Challenge Briefing",
+    "description": "Authentic challenge overview from Easy_Overflow Walkthrough on Pentest Garage (Buffer Overflow, Easy, 100 PTS).",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Screenshot",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "Easy",
+      "Screenshot"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-17_02-43-40.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-02",
+    "title": "ELF Type & checksec Mitigation Audit",
+    "description": "Workspace inspection, file vuln metadata, and checksec audit showing Full RELRO, NX, PIE, 73 symbols, and no stack canary.",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Terminal Output",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "checksec",
+      "ELF",
+      "Terminal Output"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-18_01-56-40.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-03",
+    "title": "vuln.c Source & readelf .symtab Inspection",
+    "description": "Source code inspection revealing read(0, buffer, 0x100) into char buffer[64] and readelf confirming .symtab without DWARF debug sections.",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Enumeration",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "Source Audit",
+      "readelf",
+      "Enumeration"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-18_01-57-27.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-04",
+    "title": "objdump Intel Disassembly of main",
+    "description": "Intel disassembly of <main> showing buffer at [rbp-0x50], check at [rbp-0x4], and 0x4c (76-byte) stack distance.",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Terminal Output",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "objdump",
+      "Disassembly",
+      "Terminal Output"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-18_01-57-52.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-05",
+    "title": "GDB Stack Verification at *main+0x3a",
+    "description": "GDB memory dump verifying 80-byte probe fills -0x50 through -0x4 (check = 0x41414141) with exact 76-byte offset.",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Terminal Output",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "GDB",
+      "Memory Inspection",
+      "Terminal Output"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-18_01-59-52.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
+  },
+  {
+    "id": "ev-pg-easy-overflow-06",
+    "title": "Local Exploit Validation & Remote Flag Capture",
+    "description": "Executing 76*A + little-endian 0x01 payload locally and via netcat against 172.31.25.229:30238 to capture the challenge flag.",
+    "platform": "Pentest Garage",
+    "relatedLab": "Easy_Overflow Walkthrough",
+    "labSlug": "pg-easy-overflow",
+    "evidenceType": "Screenshot",
+    "date": "2026-12-18",
+    "tags": [
+      "Pentest Garage",
+      "Buffer Overflow",
+      "Exploit",
+      "Flag",
+      "Screenshot"
+    ],
+    "filePath": "/images/walkthroughs/pg-easy-overflow/Screenshot_2026-12-18_02-02-02.png",
+    "relatedWalkthroughUrl": "/writeups/pg-easy-overflow",
+    "isTextArtifact": false
   }
 ]

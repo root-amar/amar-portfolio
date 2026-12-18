@@ -65,7 +65,7 @@ export function Hero() {
             <div>
               <span className="text-[#F5F5F5] font-medium">Pentest Garage</span>
               <span className="text-[#525252] mx-2">·</span>
-              <span>12 CTF Challenges (2,150 PTS)</span>
+              <span>13 CTF Challenges (2,250 PTS)</span>
             </div>
             <div>
               <span className="text-[#F5F5F5] font-medium">TryHackMe</span>

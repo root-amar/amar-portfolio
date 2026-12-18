@@ -26,7 +26,7 @@ export default function EvidencePage() {
           Evidence Vault
         </h1>
         <p className="text-sm text-[#A3A3A3] max-w-3xl font-sans leading-relaxed">
-          A centralized, tamper-evident repository of 392 verified technical artifacts, raw terminal captures, service enumeration scans, and exploit outputs collected across hands-on penetration testing labs and CTF challenges.
+          A centralized, tamper-evident repository of {stats.total} verified technical artifacts, raw terminal captures, service enumeration scans, and exploit outputs collected across hands-on penetration testing labs and CTF challenges.
         </p>
 
         {/* Quick Summary Pill Bar */}

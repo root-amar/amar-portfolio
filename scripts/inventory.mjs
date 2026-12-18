@@ -26,7 +26,8 @@ function scanDir(dir, platform, repo) {
         'eJPT/Host & Network Penetration Testing/README.md',
         'eJPT/Web Application Penetration Testing/README.md',
         'Linux Beginner/README.md',
-        'Linux Intermediate/README.md'
+        'Linux Intermediate/README.md',
+        'Buffer Overflow/README.md'
       ].includes(rel);
       
       if (isRoot || isTemplate || isTrackOverview) {

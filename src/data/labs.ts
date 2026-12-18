@@ -275,6 +275,18 @@ export const allLabs: LabItem[] = [
 
   // --- Pentest Garage Challenges ---
   {
+    id: "pg-easy-overflow",
+    name: "Easy_Overflow",
+    platform: "Pentest Garage",
+    trackOrCategory: "Buffer Overflow",
+    difficulty: "Easy",
+    status: "Completed",
+    flagsOrPoints: "100 PTS",
+    date: "2026-12",
+    writeupSlug: "pg-easy-overflow",
+    techniques: ["Stack Buffer Overflow", "ELF & checksec Auditing", "objdump Stack Offset", "GDB Verification"],
+  },
+  {
     id: "pg-templates",
     name: "Templates",
     platform: "Pentest Garage",
